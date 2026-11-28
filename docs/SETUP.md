@@ -16,7 +16,7 @@ Capung = PWA (Vite + React) + Supabase + APK Android (Capacitor). APK & web diba
 2. Di repo → **Settings → Secrets and variables → Actions → Variables** → tambahkan:
    - `VITE_SUPABASE_URL` = Project URL
    - `VITE_SUPABASE_ANON_KEY` = anon/publishable key
-3. (Disarankan) Kunci tanda tangan APK tetap, agar update tidak perlu uninstall:
+3. Kunci tanda tangan APK tetap (**sudah terpasang 28 Nov 2026**; backup ada di `../capung-keystore` — jangan sampai hilang). Bila perlu membuat ulang:
    `node scripts/make-keystore.mjs` → tambahkan **Secrets** `ANDROID_KEYSTORE_BASE64` dan `ANDROID_KEYSTORE_PASSWORD` dari folder `../capung-keystore`.
 4. (Opsional) Versi web/PWA di GitHub Pages: Settings → Pages → Source: **GitHub Actions**, lalu Variables `ENABLE_PAGES=true`. (Pages untuk repo privat butuh GitHub Pro.)
 5. Push ke `main` (atau Actions → "Build Capung" → Run workflow). Tunggu ±6 menit.
