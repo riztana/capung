@@ -1,25 +1,22 @@
-# Capung
+# Capung — Catatan Pengeluaran
 
-Aplikasi pencatatan keuangan rumah tangga (PWA, mobile-first) pengganti alur *Money Manager → export → Tracker Excel*. Menghasilkan data berformat sheet **Data** (format export Money Manager), menampilkan semua laporan Tracker Excel, budget per kategori, dan pencatatan hutang.
+Aplikasi pencatatan keuangan rumah tangga (PWA + APK Android) pengganti alur *Money Manager → export → Tracker Excel*.
 
-## Isi repositori (tahap desain)
+- **Catat cepat**: keypad kalkulator, saran dari catatan lama, 3 kategori teratas + Semua, bunga paylater otomatis, offline.
+- **Budget per kategori & subkategori** dengan siklus gajian (default tgl 25) dan "aman dibelanjakan per hari".
+- **Laporan** sama persis dengan Tracker Excel (Bulanan, Tren, Komposisi, Rekap, Detail, Paylater, Kesehatan Data) + Arus Kas, Bunga, Per Anggota, Top Catatan.
+- **Hutang**: paylater, cicilan (pinjaman baru lewat Pemasukan → jadwal otomatis), hutang-piutang pribadi.
+- **Import/Export** format sheet "Data" (Money Manager) — export bisa langsung ditempel ke Tracker Excel.
+- Dipakai berdua (kode undangan), sinkron real-time lewat Supabase.
+
+**Mulai:** baca [docs/SETUP.md](docs/SETUP.md) — buat Supabase, isi variabel GitHub, unduh APK dari Releases.
 
 | Path | Isi |
 |---|---|
-| [docs/PRD.md](docs/PRD.md) | Product Requirements: tujuan, fitur (FR), aturan perhitungan (BR), kontrak format export, arsitektur, milestone, strategi test |
-| [docs/DATABASE.md](docs/DATABASE.md) | Desain data: ERD, kamus tabel, view/fungsi, kontrak report engine, RLS |
-| [db/schema.sql](db/schema.sql) | DDL PostgreSQL/Supabase siap jalan (sudah diuji) |
-| [docs/UI-UX.md](docs/UI-UX.md) | Prinsip, navigasi, design tokens, komponen, spesifikasi layar, alur, microcopy, aksesibilitas |
-| [design/prototype.html](design/prototype.html) | Prototipe klik (buka di browser) |
-| [docs/seed/taxonomy-seed.json](docs/seed/taxonomy-seed.json) | 19 Kelompok, 96 Kategori, pemetaan 91 kombinasi kategori Money Manager → Kelompok |
-| [docs/seed/golden-values.json](docs/seed/golden-values.json) | Angka hasil rumus Excel 2026 untuk golden test |
-| `fixtures/private/` | Data asli (gitignored) |
-| [CLAUDE.md](CLAUDE.md) | Instruksi untuk AI coding agent |
-
-## Mulai implementasi dengan AI agent
-
-Buka folder ini di Claude Code lalu minta:
-
-> Baca CLAUDE.md dan docs/PRD.md, lalu kerjakan Milestone M0 sampai DoD-nya lulus.
-
-Lanjutkan per milestone (M1, M2, …) sesuai PRD §13.
+| `src/` | Aplikasi (Vite + React + TypeScript) |
+| `src/lib/` | Logika murni: uang/keypad, siklus, report engine, budget, import/export xlsx |
+| `supabase/migrations/` | Skema database (RLS, `create_household`, `create_loan`) |
+| `tests/` | Unit, golden (angka = Excel), integrasi Supabase lokal |
+| `.github/workflows/build.yml` | Test → build web → APK Android → GitHub Releases |
+| [docs/PRD.md](docs/PRD.md) · [docs/DATABASE.md](docs/DATABASE.md) · [docs/UI-UX.md](docs/UI-UX.md) · [docs/DECISIONS.md](docs/DECISIONS.md) | Dokumen produk & desain |
+| [design/prototype.html](design/prototype.html) | Prototipe klik |

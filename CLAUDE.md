@@ -1,6 +1,6 @@
 # Capung — instruksi untuk AI coding agent
 
-Aplikasi PWA pencatatan keuangan rumah tangga (Next.js + Supabase). Bahasa UI & dokumen: **Bahasa Indonesia**.
+Aplikasi PWA pencatatan keuangan rumah tangga (Vite + React SPA + Supabase; APK via Capacitor). Lihat docs/DECISIONS.md untuk perubahan dari PRD §11. Bahasa UI & dokumen: **Bahasa Indonesia**.
 
 ## Sebelum menulis kode
 1. Baca berurutan: `docs/PRD.md` → `docs/DATABASE.md` + `db/schema.sql` → `docs/UI-UX.md` (+ buka `design/prototype.html`).
@@ -20,13 +20,13 @@ Aplikasi PWA pencatatan keuangan rumah tangga (Next.js + Supabase). Bahasa UI & 
 
 ## Perintah (setelah M0)
 ```
-pnpm dev            # Next.js
-supabase start      # Postgres/Auth lokal
-supabase db reset   # jalankan migrasi + seed
-pnpm test           # Vitest (unit + golden + io)
-pnpm test:golden    # golden test laporan saja
-pnpm e2e            # Playwright (viewport 390x844)
-pnpm lint && pnpm typecheck
+npm run dev           # Vite (http://localhost:5173)
+npx supabase start  # Postgres/Auth lokal (Docker)
+npx supabase db reset # jalankan ulang migrasi
+npm test            # Vitest (unit + golden)
+npm run test:golden # golden test laporan saja
+RUN_INT=1 npx vitest run tests/integration  # integrasi ke Supabase lokal
+npm run typecheck
 ```
 
 ## Konvensi

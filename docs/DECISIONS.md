@@ -11,3 +11,8 @@ Format: `YYYY-MM-DD — Keputusan — Alasan — Dampak`. Tambahkan setiap kali 
 - 2026-11-28 — Kontak hutang pribadi dimodelkan sebagai akun bertipe `contact` — export tetap `Transfer-Out` dengan Category = nama kontak, sama seperti data Money Manager — PRD A9.
 - 2026-11-28 — "Aman dibelanjakan per hari" tidak memasukkan Kelompok HUTANG — cicilan/tagihan tetap tidak boleh "dibelanjakan" — FR-BUD-03, BR-12.
 - 2026-11-28 — Sheet "Shopee Paylater" Excel rusak (#VALUE!) — golden R6 memakai reference implementation, bukan nilai Excel — `golden-values.json › paylaterShopee2026_referenceImplementation`.
+- 2026-11-28 — **Stack implementasi: Vite + React SPA (bukan Next.js)** + Supabase langsung dari klien (keamanan via RLS) + **Capacitor** untuk APK Android — tidak butuh server/hosting terpisah; app yang sama jalan sebagai PWA dan APK. Menggantikan PRD §11 (Next.js/Server Actions/Vercel).
+- 2026-11-28 — Login **email + password** (bukan magic link) — magic link tidak bisa membuka APK; password tidak bergantung kuota email Supabase.
+- 2026-11-28 — Parser/penulis XLSX sendiri (fflate) menggantikan ExcelJS — file Tracker 4,8 MB (sheet Proses 35 MB XML) terlalu berat di HP; parser hanya membuka sheet Data, Kategori, Pengaturan.
+- 2026-11-28 — Saldo akun & total dibayar hutang diambil dari view DB (`v_account_balances`, `v_debt_status`) agar memakai seluruh riwayat; klien hanya memuat transaksi 13 siklus terakhir (tahun lain dimuat saat laporan dibuka).
+- 2026-11-28 — APK dibangun di GitHub Actions dan diterbitkan di Releases (`apk-latest`); tanpa secret keystore, kunci sementara dipakai (update perlu uninstall).

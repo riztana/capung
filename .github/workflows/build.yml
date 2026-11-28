@@ -1,0 +1,115 @@
+name: Build Capung (test, PWA, APK Android)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # untuk membuat GitHub Release berisi APK
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+  VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test   # golden test otomatis dilewati di CI (data pribadi tidak di-commit)
+
+  web:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Cek konfigurasi Supabase
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "::warning::VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY belum diisi di Settings → Secrets and variables → Actions. Aplikasi akan menampilkan layar 'belum dikonfigurasi'."
+          fi
+      - run: npx vite build
+      - uses: actions/upload-artifact@v4
+        with: { name: web-dist, path: dist }
+      - uses: actions/upload-pages-artifact@v3
+        if: vars.ENABLE_PAGES == 'true'
+        with: { path: dist }
+
+  pages:
+    needs: web
+    if: vars.ENABLE_PAGES == 'true'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: web-dist, path: dist }
+      - name: Siapkan proyek Android (Capacitor)
+        run: |
+          npx cap add android
+          npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#0F766E' --splashBackgroundColor '#0F766E' --splashBackgroundColorDark '#0E1412' || echo "lewati generate ikon"
+          npx cap sync android
+          # versionCode naik otomatis tiap build supaya APK baru bisa menimpa yang lama
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"0.1.${{ github.run_number }}\"/" android/app/build.gradle
+      - name: Siapkan kunci tanda tangan
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/capung.keystore
+            PASS="$KEYSTORE_PASSWORD"
+          else
+            echo "::warning::Secret ANDROID_KEYSTORE_BASE64 belum ada — memakai kunci sementara. Update APK berikutnya perlu uninstall dulu. Lihat docs/SETUP.md."
+            PASS="capung-temp"
+            keytool -genkeypair -v -keystore android/app/capung.keystore -alias capung -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Capung"
+          fi
+          cat >> android/app/build.gradle <<EOF
+          android {
+            signingConfigs { capung { storeFile file('capung.keystore'); storePassword '$PASS'; keyAlias 'capung'; keyPassword '$PASS' } }
+            buildTypes { release { signingConfig signingConfigs.capung; minifyEnabled false } }
+          }
+          EOF
+      - name: Build APK
+        run: cd android && ./gradlew assembleRelease --no-daemon
+      - run: cp android/app/build/outputs/apk/release/app-release.apk Capung.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: Capung-apk, path: Capung.apk }
+      - name: Terbitkan di Releases (unduh dari HP)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Capung APK (build ${{ github.run_number }})
+          prerelease: false
+          make_latest: true
+          files: Capung.apk
+          body: |
+            Unduh **Capung.apk** dari HP Android lalu buka untuk memasang (izinkan "Instal aplikasi tidak dikenal" untuk browser/File Manager bila diminta).
+            Commit: ${{ github.sha }}
