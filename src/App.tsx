@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { HashRouter, Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { AppProvider, useApp } from './data/store';
-import { configured } from './data/supabase';
+import { configured, configProblem } from './data/supabase';
 import { ToastProvider, Spinner } from './components/ui';
 import { QuickAddProvider, useQuickAdd } from './components/QuickAdd';
 import { Login, Onboarding } from './screens/Auth';
@@ -17,7 +17,7 @@ import { Settings } from './screens/Settings';
 
 export default function App() {
   useEffect(() => { document.documentElement.dataset.theme = localStorage.getItem('capung-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }, []);
-  if (!configured) return <div className="app"><div className="auth"><img className="logo" src="./icons/icon.svg" alt="" width={72} height={72} /><h1 className="brand">Capung</h1><p className="center muted">Aplikasi belum dikonfigurasi. Isi <code>VITE_SUPABASE_URL</code> dan <code>VITE_SUPABASE_ANON_KEY</code> (lihat <b>docs/SETUP.md</b>).</p></div></div>;
+  if (!configured) return <div className="app"><div className="auth"><img className="logo" src="./icons/icon.svg" alt="" width={72} height={72} /><h1 className="brand">Capung</h1><p className="center muted">Aplikasi belum dikonfigurasi: {configProblem}. Perbaiki variabel di GitHub lalu build ulang (lihat <b>docs/SETUP.md</b>).</p></div></div>;
   return (
     <AppProvider>
       <ToastProvider>

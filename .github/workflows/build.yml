@@ -39,6 +39,8 @@ jobs:
       - run: npm ci
       - name: Cek konfigurasi Supabase
         run: |
+          echo "VITE_SUPABASE_URL = [$VITE_SUPABASE_URL] (panjang ${#VITE_SUPABASE_URL})"
+          echo "VITE_SUPABASE_ANON_KEY panjang ${#VITE_SUPABASE_ANON_KEY}, awalan: ${VITE_SUPABASE_ANON_KEY:0:6}"
           if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
             echo "::warning::VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY belum diisi di Settings → Secrets and variables → Actions. Aplikasi akan menampilkan layar 'belum dikonfigurasi'."
           fi
