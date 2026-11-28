@@ -4,7 +4,7 @@ Capung = PWA (Vite + React) + Supabase + APK Android (Capacitor). APK & web diba
 
 ## 1. Buat database Supabase (±5 menit, gratis)
 1. Buka https://supabase.com → **New project**. Region: **Southeast Asia (Singapore)**. Simpan password database.
-2. Menu **SQL Editor** → New query → tempel seluruh isi [`supabase/migrations/20261128000000_init.sql`](../supabase/migrations/20261128000000_init.sql) → **Run**. (Harus "Success. No rows returned".)
+2. Menu **SQL Editor** → New query → tempel seluruh isi [`supabase/migrations/20261128000000_init.sql`](../supabase/migrations/20261128000000_init.sql) → **Run**. Lalu query baru berisi [`20261128000100_grants.sql`](../supabase/migrations/20261128000100_grants.sql) → **Run** (izin tabel untuk pengguna yang login; wajib di project Supabase baru). Keduanya harus "Success".
 3. Menu **Authentication → Sign In / Providers → Email**: matikan **Confirm email** (opsional, supaya bisa langsung masuk tanpa klik email).
 4. Menu **Project Settings → API**: catat **Project URL** dan **anon / publishable key**. (Anon key memang publik; data dilindungi Row Level Security.)
 
