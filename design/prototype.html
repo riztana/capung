@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capung — Prototipe UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F5;--surface:#FFFFFF;--surface-2:#EEF1ED;--border:#E1E5DF;
+  --text:#15201B;--text-2:#56625C;--text-3:#86918B;
+  --primary:#0F766E;--primary-soft:#DDF3EF;--on-primary:#FFFFFF;
+  --income:#15803D;--warn:#B45309;--warn-soft:#FEF3C7;--danger:#C62828;--danger-soft:#FDE7E7;--info:#1D4ED8;
+  --shadow:0 1px 2px rgb(0 0 0/.05);--sheet-shadow:0 -8px 32px rgb(0 0 0/.18);
+  --r-card:16px;--r-field:12px;
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme=dark]{
+  --bg:#0E1412;--surface:#151C19;--surface-2:#1C2521;--border:#2A3530;
+  --text:#E8EEEA;--text-2:#A3AFA8;--text-3:#76827B;
+  --primary:#2DD4BF;--primary-soft:#123B36;--on-primary:#04201C;
+  --income:#4ADE80;--warn:#FBBF24;--warn-soft:#3A2E0B;--danger:#F87171;--danger-soft:#3B1717;--info:#60A5FA;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#DCE3DE;color:var(--text);font-size:15px;line-height:22px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:8px}
+
+/* ---------- stage ---------- */
+.stage{min-height:100%;display:flex;gap:40px;align-items:center;justify-content:center;padding:32px}
+.notes{width:340px;max-height:844px;overflow:auto;background:#fff;border-radius:20px;padding:24px;color:#15201B;box-shadow:0 10px 30px rgb(0 0 0/.08)}
+.notes h1{font-size:22px;margin:0 0 4px}
+.notes p{color:#56625C;font-size:13px;line-height:19px;margin:8px 0}
+.notes h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#86918B;margin:18px 0 8px}
+.notes .jump{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:600}
+.notes .jump:hover{background:#EEF1ED}
+.notes .jump small{display:block;font-weight:400;color:#56625C}
+.phone{position:relative;width:390px;height:844px;background:var(--bg);border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1b1f1d,0 30px 60px rgb(0 0 0/.25);flex-shrink:0}
+@media (max-width:820px){.notes{display:none}.stage{padding:0}.phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}}
+.statusbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:700;z-index:5}
+.screen{position:absolute;top:44px;bottom:84px;left:0;right:0;overflow-y:auto;overflow-x:hidden;padding:4px 16px 24px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+
+/* ---------- bottom nav ---------- */
+.bottomnav{position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:start;padding-top:8px;z-index:6}
+.navbtn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--text-2);min-height:48px}
+.navbtn svg{width:24px;height:24px}
+.navbtn[aria-current=page]{color:var(--primary)}
+.fab{width:56px;height:56px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;margin:-22px auto 0;box-shadow:0 6px 16px rgb(15 118 110/.35);font-size:30px;font-weight:400}
+
+/* ---------- common ---------- */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.hdr h1{font-size:20px;line-height:28px;margin:0}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.iconbtn:hover{background:var(--surface-2)}
+.period{display:flex;align-items:center;justify-content:center;gap:4px;margin:2px 0 12px}
+.period b{font-size:15px}
+.period small{display:block;color:var(--text-2);font-size:12px;text-align:center;line-height:16px}
+.card{background:var(--surface);border-radius:var(--r-card);padding:16px;box-shadow:var(--shadow);margin-bottom:12px;border:1px solid var(--border)}
+.overline{font-size:11px;line-height:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.link{color:var(--primary);font-weight:700;font-size:13px;min-height:32px;padding:0 4px}
+.big{font-size:28px;line-height:34px;font-weight:800;margin:4px 0 2px}
+.muted{color:var(--text-2);font-size:13px;line-height:18px}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;position:relative}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--primary)}
+.bar.warn>i{background:var(--warn)}
+.bar.over>i{background:var(--danger)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--primary-soft);color:var(--primary)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.over{background:var(--danger-soft);color:var(--danger)}
+.badge.gray{background:var(--surface-2);color:var(--text-2)}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0}
+.row+.row{border-top:1px solid var(--border)}
+.ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.grow{flex:1;min-width:0}
+.t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t2{color:var(--text-2);font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt{font-weight:700;text-align:right;white-space:nowrap}
+.amt.inc{color:var(--income)}
+.amt.trf{color:var(--text-2)}
+.seg{display:flex;background:var(--surface-2);border-radius:12px;padding:3px;gap:2px;margin-bottom:12px}
+.seg button{flex:1;min-height:38px;border-radius:9px;font-size:13px;font-weight:700;color:var(--text-2)}
+.seg button[aria-selected=true]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;background:var(--surface-2);font-size:13px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.banner{display:flex;gap:10px;align-items:center;background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.dayhdr{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text-2);padding:14px 0 4px;position:sticky;top:-4px;background:var(--bg);z-index:1}
+.sub{padding-left:52px;min-height:36px;font-size:13px;color:var(--text-2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.grid3 b{display:block;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:left;min-height:112px;display:flex;flex-direction:column;gap:6px}
+.rcard .e{font-size:22px}
+.rcard b{font-size:14px;line-height:18px}
+.rcard small{color:var(--text-2);font-size:12px;line-height:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}
+.tbl thead th{color:var(--text-2);font-weight:700;font-size:11px}
+.tbl tfoot td{font-weight:800}
+.scrollx{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--text-2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{font-size:11px;font-weight:700;color:var(--text-2);text-align:center;padding:4px 0}
+.cal .d{aspect-ratio:1/1.05;border-radius:10px;background:var(--surface);border:1px solid var(--border);padding:4px;font-size:11px;display:flex;flex-direction:column;justify-content:space-between}
+.cal .d b{font-size:12px}
+.cal .d span{font-size:10px;font-weight:700;text-align:right}
+.cal .d.today{border-color:var(--primary);border-width:2px}
+.cal .d.future{opacity:.45}
+
+/* ---------- sheet ---------- */
+.scrim{position:absolute;inset:0;background:rgb(0 0 0/.35);z-index:20;animation:fade .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94%;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:var(--sheet-shadow);z-index:21;display:flex;flex-direction:column;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+.sheet .handle{width:40px;height:4px;border-radius:9px;background:var(--border);margin:8px auto 4px}
+.sheet .body{overflow-y:auto;padding:4px 16px 8px;min-height:0;flex:1}
+.sheet .foot{padding:0 16px 16px;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0}
+.sheet .foot .keypad{margin-top:8px}
+.sheet .foot .keypad button{min-height:46px}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{animation:none}}
+.amount{font-size:34px;line-height:40px;font-weight:800;text-align:center;margin:6px 0 0}
+.amount.inc{color:var(--income)}
+.expr{text-align:center;color:var(--text-2);font-size:13px;min-height:18px}
+.field{display:flex;align-items:center;gap:8px;background:var(--surface-2);border-radius:var(--r-field);padding:0 12px;min-height:46px;margin-top:10px}
+.field input{flex:1;border:0;background:none;outline:none;min-height:44px}
+.sugg{margin-top:4px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.sugg .s{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;text-align:left;min-height:48px}
+.sugg .s>button:first-child{min-width:0}
+.sugg .s .grow{min-width:0}
+.sugg .pill{flex-shrink:0}
+.sugg .s+.s{border-top:1px solid var(--border)}
+.sugg .s:hover{background:var(--surface-2)}
+.sugg mark{background:none;color:var(--primary);font-weight:800}
+.pill{margin-left:auto;padding:4px 10px;border-radius:99px;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:12px;white-space:nowrap}
+.metarow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.hint{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;margin-top:10px;color:var(--text-2)}
+.hint .bar{flex:0 0 60px;height:6px}
+.interest{margin-top:10px;background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:13px}
+.interest .top{display:flex;align-items:center;gap:8px}
+.interest input[type=number]{width:64px;border:1px solid var(--border);border-radius:8px;padding:4px 6px;background:var(--surface)}
+.switch{width:44px;height:26px;border-radius:99px;background:var(--border);position:relative;flex-shrink:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked=true]{background:var(--primary)}
+.switch[aria-checked=true]::after{left:21px}
+.amount{display:block;width:100%;background:none}
+.amount.on{text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:3px;text-underline-offset:8px}
+.numf{display:inline-flex;flex-direction:column;align-items:flex-end;min-width:120px;min-height:42px;padding:6px 10px;border:2px solid var(--border);border-radius:10px;background:var(--surface);font-weight:800;font-size:15px}
+.numf.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.numf small{font-size:11px;line-height:13px;color:var(--text-2);font-weight:600}
+.qachips{flex-wrap:wrap}
+.loanbox{margin-top:10px;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.stepper{display:flex;align-items:center;gap:2px}
+.kplabel{font-size:12px;color:var(--text-2);text-align:center;margin-top:6px}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.keypad button{min-height:52px;border-radius:12px;background:var(--surface-2);font-size:20px;font-weight:700}
+.keypad button.op{color:var(--primary);background:var(--primary-soft)}
+.actions{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
+.btn{min-height:50px;border-radius:14px;font-weight:800;font-size:15px}
+.btn.pri{background:var(--primary);color:var(--on-primary)}
+.btn.pri:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{background:var(--surface-2)}
+.err{color:var(--danger);font-size:12px;margin-top:6px;min-height:16px}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:#15201B;color:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;z-index:30;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.toast button{color:#5EEAD4;font-weight:800;min-height:32px;padding:0 6px}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:300px;background:var(--surface);z-index:21;padding:56px 16px 16px;box-shadow:8px 0 32px rgb(0 0 0/.2);animation:slide .22s;overflow-y:auto}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:none}}
+.drawer .mi{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 8px;border-radius:12px;font-weight:600}
+.drawer .mi:hover{background:var(--surface-2)}
+.step{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.step .n{width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0}
+.radio{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border);border-radius:12px;margin-top:8px;text-align:left;width:100%}
+.radio[aria-checked=true]{border-color:var(--primary);background:var(--primary-soft)}
+.radio .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--text-3);flex-shrink:0;margin-top:2px}
+.radio[aria-checked=true] .dot{border:6px solid var(--primary)}
+.priv .money{filter:blur(6px)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="notes" aria-label="Catatan prototipe">
+    <h1>Capung · Prototipe</h1>
+    <p>Prototipe klik untuk <b>docs/UI-UX.md</b>. Data transaksi, saldo, dan hutang = <b>data contoh</b> siklus Desember 2026 (25 Nov–24 Des, hari ini 28 Nov). Angka laporan R1–R7 = <b>angka asli</b> hasil rumus Tracker Excel tahun 2026.</p>
+    <p>Coba: ketuk <b>＋</b>, ketik "jaj" di catatan, ketuk chip nominal pada saran, lalu Simpan — budget & beranda ikut berubah. Pilih akun <b>Shopee paylater</b> untuk melihat bunga otomatis.</p>
+    <h2>Layar</h2>
+    <div id="jumps"></div>
+  </aside>
+
+  <div class="phone" id="phone">
+    <div class="statusbar"><span>9:41</span><span aria-hidden="true">5G ▂▄▆ ▮▮▮</span></div>
+    <main id="screen" class="screen" tabindex="-1"></main>
+    <nav class="bottomnav" aria-label="Navigasi utama">
+      <button class="navbtn" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</button>
+      <button class="navbtn" data-nav="tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Transaksi</button>
+      <div><button class="fab" id="fab" aria-label="Catat transaksi baru">＋</button></div>
+      <button class="navbtn" data-nav="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg>Budget</button>
+      <button class="navbtn" data-nav="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Laporan</button>
+    </nav>
+    <div id="overlay"></div>
+    <div id="toast-root"></div>
+  </div>
+</div>
+
+<script>
+/* ===================== Data contoh ===================== */
+const fmt = new Intl.NumberFormat('id-ID');
+const rp = v => 'Rp ' + fmt.format(Math.round(v));
+const compact = v => { const a = Math.abs(v); if (a >= 1e9) return (v/1e9).toLocaleString('id-ID',{maximumFractionDigits:1})+' M'; if (a >= 1e6) return (v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt'; if (a >= 1e3) return Math.round(v/1e3)+' rb'; return fmt.format(v); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL = ['#0F766E','#D97706','#BE185D','#4338CA','#65A30D','#EA580C','#0284C7','#A21CAF','#059669','#7C3AED','#CA8A04','#475569'];
+
+const ME = 'Jody';
+const CYCLE = { label:'Desember 2026', range:'25 Nov – 24 Des', start:'2026-11-25', end:'2026-12-24', today:'2026-11-28', day:4, days:30, left:27 };
+
+const CATS = {
+  expense: [
+    {id:'hib',name:'Hiburan',icon:'🍿',color:'#BE185D',group:'HIBURAN',subs:[['jaj','Jajan makanan'],['wkd','Weekend'],['ntn','Nonton']]},
+    {id:'trn',name:'Transport',icon:'🚆',color:'#0284C7',group:'TRANSPORT',subs:[['kum','Kendaraan umum'],['mkj','Makan/jajan'],['bns','Bensin'],['prk','Parkir']]},
+    {id:'kr',name:'Kebutuhan Rumah',icon:'🏠',color:'#0F766E',group:'RUMAH',subs:[['dpr','Dapur'],['grc','Groceries'],['brs','Beras'],['aqu','Aqua'],['gas','Gas']]},
+    {id:'bpk',name:'Bapak',icon:'👴',color:'#D97706',group:'BAPAK',subs:[['bpjs','BPJS'],['grb','Grocery bapak'],['krb','Kebutuhan rumah bapak'],['obt','Obat bapak']]},
+    {id:'bil',name:'Bills & Utilities',icon:'💡',color:'#CA8A04',group:'BILLS & UTILITIES',subs:[['lst','Listrik'],['int','Internet'],['pls','Pulsa & paket data'],['str','Streaming']]},
+    {id:'ank',name:'Anak-anak',icon:'🎒',color:'#4338CA',group:'ANAK-ANAK',subs:[['spp','SPP sekolah'],['ksk','Kebutuhan sekolah'],['jmp','Jemputan']]},
+    {id:'mtr',name:'Mertua',icon:'👵',color:'#7C3AED',group:'MERTUA',subs:[['med','Medicine'],['bln','Bulanan']]},
+    {id:'shp',name:'Shopping',icon:'🛍️',color:'#EA580C',group:'SHOPPING',subs:[['fsh','Fashion'],['gdg','Gadget'],['mkp','Makeup']]},
+    {id:'sos',name:'Sosial',icon:'🎁',color:'#A21CAF',group:'SOSIAL',subs:[['kdo','Kado'],['sdk','Sedekah'],['ars','Arisan & koperasi']]},
+    {id:'prw',name:'Perawatan diri',icon:'💊',color:'#059669',group:'PERAWATAN DIRI',subs:[['brb','Berobat'],['alk','Alat kesehatan']]},
+    {id:'htg',name:'Hutang',icon:'🧾',color:'#475569',group:'HUTANG',subs:[['kpr','KPR'],['fj','Fintech Jody'],['fr','Fintech Rika']]},
+    {id:'bng',name:'Bunga',icon:'💸',color:'#65A30D',group:'Pemakaian Paylater',subs:[],system:true},
+  ],
+  income: [
+    {id:'sal',name:'💰 Salary',icon:'💰',color:'#15803D',subs:[['gji','Gaji'],['lmb','Lemburan']]},
+    {id:'bon',name:'🏅 Bonus',icon:'🏅',color:'#CA8A04',subs:[]},
+    {id:'hdh',name:'Hadiah',icon:'🎉',color:'#BE185D',subs:[]},
+    {id:'pjm',name:'Pinjaman',icon:'🤝',color:'#475569',subs:[],system:true},
+  ]
+};
+const CAT = {}; // id -> {id,name,parent,icon,color,kind,group}
+for (const kind of ['expense','income']) for (const p of CATS[kind]) {
+  CAT[p.id] = {...p, kind, parent:null};
+  for (const [sid, sname] of p.subs) CAT[sid] = {id:sid, name:sname, parent:p.id, icon:p.icon, color:p.color, kind, group:p.group};
+}
+const parentOf = id => CAT[id].parent ? CAT[CAT[id].parent] : CAT[id];
+const catPath = id => CAT[id].parent ? `${CAT[CAT[id].parent].name} › ${CAT[id].name}` : CAT[id].name;
+
+const ACC = {
+  jody:{name:'Jody',icon:'👛',type:'personal',bal:9420000}, rika:{name:'Rika',icon:'👛',type:'personal',bal:4150000},
+  dompet:{name:'Dompet',icon:'💵',type:'cash',bal:380000}, bca:{name:'BCA',icon:'🏦',type:'bank',bal:12600000},
+  jago:{name:'Jago',icon:'🏦',type:'bank',bal:2100000}, tab:{name:'Tabungan',icon:'🐷',type:'savings',bal:15000000},
+  saham:{name:'Saham',icon:'📈',type:'investment',bal:6800000},
+  spl:{name:'Shopee paylater',icon:'🛍',type:'paylater',bal:-8812500,interest:9.5,limit:15000000,due:'5 Des'},
+  jfc:{name:'Jenius flexi cash',icon:'💳',type:'paylater',bal:-1762000,interest:0,limit:5000000,due:'15 Des'},
+  ongky:{name:'Ongky',icon:'🤝',type:'contact',bal:-800000},
+  kprbca:{name:'KPR BCA',icon:'🏠',type:'loan',bal:0}, kprsam:{name:'KPR sampurna',icon:'🏡',type:'loan',bal:0},
+  frk:{name:'Fintech Rika',icon:'📱',type:'loan',bal:0}, gpp:{name:'Gopay pinjam',icon:'💚',type:'loan',bal:0},
+};
+const isLiab = a => ['paylater','credit_card','loan'].includes(ACC[a].type);
+
+let NEXT = 100;
+const TX = [
+  {id:1,type:'income',d:'2026-11-25T06:10:00',acc:'jody',cat:'gji',amt:23300000,note:'',by:'Jody'},
+  {id:2,type:'income',d:'2026-11-25T06:12:00',acc:'rika',cat:'gji',amt:12500000,note:'',by:'Rika'},
+  {id:3,type:'expense',d:'2026-11-25T09:30:00',acc:'bca',cat:'spp',amt:2800000,note:'SPP Desember',by:'Jody'},
+  {id:4,type:'expense',d:'2026-11-25T10:05:00',acc:'jody',cat:'ksk',amt:780000,note:'Seragam & buku',by:'Jody'},
+  {id:5,type:'transfer',d:'2026-11-25T12:20:00',acc:'rika',to:'jody',amt:300000,note:'',by:'Rika'},
+  {id:6,type:'expense',d:'2026-11-25T19:40:00',acc:'bca',cat:'int',amt:400000,note:'Internet rumah',by:'Jody'},
+  {id:7,type:'expense',d:'2026-11-25T19:45:00',acc:'jago',cat:'str',amt:100000,note:'Streaming',by:'Rika'},
+  {id:8,type:'expense',d:'2026-11-26T07:05:00',acc:'jody',cat:'bns',amt:30000,note:'Pertamax',by:'Jody'},
+  {id:9,type:'expense',d:'2026-11-26T09:28:00',acc:'spl',cat:'bpjs',amt:300000,note:'Bpjs bapak',by:'Jody'},
+  {id:10,type:'expense',d:'2026-11-26T09:28:01',acc:'spl',cat:'bng',amt:30000,note:'Bpjs bapak',linked:9,by:'Jody'},
+  {id:11,type:'expense',d:'2026-11-26T12:15:00',acc:'jody',cat:'mkj',amt:25000,note:'Makan siang',by:'Jody'},
+  {id:12,type:'expense',d:'2026-11-26T20:10:00',acc:'rika',cat:'pls',amt:200000,note:'Paket data',by:'Rika'},
+  {id:13,type:'expense',d:'2026-11-26T20:30:00',acc:'spl',cat:'grc',amt:410000,note:'Belanja alfa',by:'Rika'},
+  {id:14,type:'expense',d:'2026-11-26T20:30:01',acc:'spl',cat:'bng',amt:40000,note:'Belanja alfa',linked:13,by:'Rika'},
+  {id:15,type:'expense',d:'2026-11-27T07:40:00',acc:'jody',cat:'kum',amt:12000,note:'Topup flazz',by:'Jody'},
+  {id:16,type:'expense',d:'2026-11-27T07:45:00',acc:'rika',cat:'kum',amt:15000,note:'Kereta+gojek',by:'Rika'},
+  {id:17,type:'expense',d:'2026-11-27T12:02:00',acc:'spl',cat:'lst',amt:502000,note:'Token listrik',by:'Jody'},
+  {id:18,type:'expense',d:'2026-11-27T12:02:01',acc:'spl',cat:'bng',amt:56000,note:'Token listrik',linked:17,by:'Jody'},
+  {id:19,type:'expense',d:'2026-11-27T12:30:00',acc:'jody',cat:'mkj',amt:25000,note:'Makan siang',by:'Jody'},
+  {id:20,type:'expense',d:'2026-11-27T19:20:00',acc:'jody',cat:'kdo',amt:205000,note:'Kado ulang tahun',by:'Jody'},
+  {id:21,type:'expense',d:'2026-11-27T20:05:00',acc:'dompet',cat:'wkd',amt:650000,note:'Makan keluarga',by:'Rika'},
+  {id:22,type:'transfer',d:'2026-11-28T06:50:00',acc:'jody',to:'ongky',amt:200000,note:'Bayar ongky',by:'Jody'},
+  {id:23,type:'expense',d:'2026-11-28T07:30:00',acc:'rika',cat:'jaj',amt:44000,note:'Bubur ayam',by:'Rika'},
+  {id:24,type:'expense',d:'2026-11-28T08:14:00',acc:'rika',cat:'jaj',amt:50000,note:'Jajan alfa',by:'Rika'},
+  {id:25,type:'expense',d:'2026-11-28T09:00:00',acc:'dompet',cat:'aqu',amt:42000,note:'Aqua galon 2',by:'Rika'},
+  {id:26,type:'expense',d:'2026-11-28T09:10:00',acc:'dompet',cat:'dpr',amt:260000,note:'Sayur & lauk',by:'Rika'},
+  {id:27,type:'expense',d:'2026-11-28T10:00:00',acc:'rika',cat:'alk',amt:36000,note:'Vitamin',by:'Rika'},
+];
+// Saran catatan (dari 15 catatan teratas di data asli)
+const SUGG = [
+  ['Jajan alfa','jaj','rika',50000,359],['Belanja alfa','grc','spl',62000,281],['Makan siang','mkj','jody',25000,200],
+  ['Kereta+gojek','kum','rika',15000,157],['Aqua galon 2','aqu','dompet',42000,115],['Parkir kantor','prk','jody',5000,103],
+  ['Token listrik','lst','spl',502000,102],['Transjabo','kum','rika',15000,101],['Makan siang bapak','mkj','jody',50000,100],
+  ['Point coffee','jaj','jody',18000,91],['Kopi kenangan','jaj','jody',24000,88],['Pertamax','bns','jody',30000,86],
+  ['Shell super','bns','jody',40000,84],['Bubur ayam','jaj','rika',44000,81],['Gorengan','jaj','rika',10000,78],
+  ['Topup flazz','kum','jody',12000,70],['Bpjs bapak','bpjs','spl',300000,23],['Jajan kantor','mkj','jody',10000,40],
+];
+const RECENT = ['jaj','kum','mkj','bns','grc','aqu','dpr','lst'];
+const BUDGET = {kr:3500000,hib:4000000,trn:2000000,bpk:3700000,bil:1400000,ank:3400000,mtr:3500000,shp:750000,prw:450000,bng:800000};
+const SUBBUDGET = {grc:1700000,dpr:1300000,jaj:3500000};
+const DEBTS = [
+  {id:'spl',name:'Shopee paylater',kind:'credit_line',icon:'🛍',acc:'spl',due:'Sab, 5 Des',dueSoon:false,bill:8812500},
+  {id:'jfc',name:'Jenius flexi cash',kind:'credit_line',icon:'💳',acc:'jfc',due:'Sel, 15 Des',bill:1762000},
+  {id:'kprbca',name:'KPR BCA',kind:'installment',icon:'🏠',acc:'kprbca',cat:'kpr',inst:5000000,n:38,of:120,remaining:410000000,principal:600000000,due:'Kam, 10 Des'},
+  {id:'kprsam',name:'KPR sampurna',kind:'installment',icon:'🏡',acc:'kprsam',cat:'kpr',inst:3500000,n:22,of:60,remaining:133000000,principal:210000000,due:'Sab, 5 Des'},
+  {id:'fr',name:'Fintech Rika',kind:'installment',icon:'📱',acc:'frk',cat:'fr',inst:1000000,bungaPart:100000,n:9,of:12,remaining:4000000,principal:12000000,due:'Rab, 2 Des',dueSoon:true},
+  {id:'ongky',name:'Ongky',kind:'personal',icon:'🤝',acc:'ongky'},
+];
+
+/* Angka asli Tracker Excel 2026 (golden-values.json) */
+const TREN=[["Jan",55641000,359],["Feb",29951000,306],["Mar",69270000,317],["Apr",65582500,278],["Mei",49697000,324],["Jun",45886200,285],["Jul",64947000,308],["Agu",21995000,262],["Sep",47084500,276],["Okt",73101000,319],["Nov",15765000,160],["Des",0,0]];
+const REKAP=[["HUTANG",[22280000,9865000,25496000,35302000,19059000,18476000,35117000,5175000,21764000,40515000,1453000],234502000,21318364],["RUMAH",[5537000,4232500,5099000,4655500,6777000,3268200,6352500,3078000,4371000,4866000,3182000],51418700,4674427],["BAPAK",[3114000,3321000,5101000,3586000,4167000,4494500,3606500,2947500,3565000,4457500,2495500],40855500,3714136],["TRANSPORT",[2573000,1831500,1105500,2131500,2653000,1888500,2064000,2088000,1737500,2392500,996000],21461000,1951000],["ANAK-ANAK",[4574000,1000000,4623000,4574000,1879000,2290000,6065000,127000,4760000,7088000,0],36980000,3361818],["BILLS & UTILITIES",[1500000,1518000,1818000,2289000,2297500,2085000,2754000,1468000,2153000,2316000,1450000],21648500,1968045],["KENDARAAN",[5000,0,578000,0,153000,0,15000,586500,0,0,0],1337500,121591],["PERAWATAN DIRI",[543000,613000,371000,159000,413500,345500,443000,1050000,263000,780500,76000],5057500,459773],["HIBURAN",[6639000,4618500,3417500,4680500,5324500,7073500,2661500,2308500,2907000,3537500,1355500],44523500,4047591],["SHOPPING",[1502000,413000,164000,815000,1860000,1094000,500000,169000,495000,667500,565000],8244500,749500],["SOSIAL",[375000,550000,950500,960000,923000,425000,550000,100000,780000,550000,869500],7033000,639364],["MERTUA",[6077000,1000000,4580000,5804000,2343000,3292000,4259000,1554000,3526500,5220000,2453000],40108500,3646227],["LEBARAN",[0,0,14817000,0,1650000,0,0,0,0,0,0],16467000,1497000],["TRAVEL",[0,0,0,0,0,0,0,0,0,50000,0],50000,4545],["Pemakaian Paylater",[922000,988500,1149500,626000,197500,1154000,559500,1343500,762500,660500,869500],9233000,839364]];
+const PIEK=[["Medicine",1953000],["Jajan makanan",1355500],["Listrik",1201000],["Groceries",1099000],["Fintech Rika",1000000],["ART",1000000],["Bunga",869500],["Dapur",698000],["Kategori lainnya",6589000]];
+const PIEG=[["RUMAH",3182000],["BAPAK",2495500],["MERTUA",2453000],["HUTANG",1453000],["BILLS & UTILITIES",1450000],["HIBURAN",1355500],["TRANSPORT",996000],["SOSIAL",869500],["Kelompok lainnya",1510500]];
+const RANK=[["Medicine","MERTUA",1953000],["Jajan makanan","HIBURAN",1355500],["Listrik","BILLS & UTILITIES",1201000],["Groceries","RUMAH",1099000],["Fintech Rika","HUTANG",1000000],["ART","RUMAH",1000000],["Bunga","Pemakaian Paylater",869500],["Dapur","RUMAH",698000],["Kebutuhan rumah bapak","BAPAK",620000],["Listrik bapak","BAPAK",594000]];
+const PL=[["Jan",9974500,905000,336000,158],["Feb",11193000,988500,8165000,180],["Mar",9250500,1149500,8985000,115],["Apr",8575000,626000,9465000,100],["Mei",2628000,197500,9100000,31],["Jun",9088700,1154000,6354000,65],["Jul",7787500,559500,16192000,82],["Agu",8578000,1343500,0,90],["Sep",7418500,762500,9226000,77],["Okt",7467500,660500,9206000,103],["Nov",7943000,869500,0,76]];
+const JANK=[["HUTANG",22280000],["RUMAH",5537000],["BAPAK",3114000],["TRANSPORT",2573000],["ANAK-ANAK",4574000],["BILLS & UTILITIES",1500000],["KENDARAAN",5000],["PERAWATAN DIRI",543000],["HIBURAN",6639000],["SHOPPING",1502000],["SOSIAL",375000],["MERTUA",6077000],["Pemakaian Paylater",922000]];
+const PERGERAKAN=[[6639000,3671500],[4618500,3713500],[3417500,3163500],[4680500,3413500],[5324500,4974500],[7073500,3414000],[2661500,2661500],[2308500,2254500],[2907000,2504000],[3537500,3316500],[1355500,1355500]];
+const REPORTS = [
+  ['r1','📗','Laporan Bulanan','Jan 2026 · Rp 55,6 jt · 359 trx',1],['r2','📗','Tren Bulanan','Okt tertinggi 73,1 jt',1],
+  ['r3','📗','Komposisi','Nov: Medicine #1',1],['r4','📗','Rekap Kategori','19 Kelompok × 12 bulan',1],
+  ['r5','📗','Detail Kategori','Kelompok › Kategori + subtotal',1],['r6','📗','Paylater & Kartu','Bunga Nov Rp 869,5 rb',1],
+  ['r7','📗','Kesehatan Data','2 belum dipetakan',1],
+  ['r8','🎯','Budget vs Realisasi','Per siklus & 12 bulan',0],['r9','💧','Arus Kas','Pemasukan vs pengeluaran',0],
+  ['r10','🏦','Kekayaan Bersih','Aset − kewajiban',0],['r11','🧾','Laporan Hutang','Sisa & bunga dibayar',0],
+  ['r12','👥','Per Anggota & Akun','Siapa belanja apa',0],['r13','📅','Kalender & Pola','Heatmap harian',0],
+  ['r14','🔁','Top Catatan','"Jajan alfa" 359×',0],['r15','📊','Perbandingan Tahun','2026 vs 2025',0],
+];
+
+/* ===================== State ===================== */
+const S = { screen:'home', priv:false, txView:'list', budgetView:'kategori', expanded:{kr:true}, report:null, debt:null, qa:null, sub:null };
+
+/* ===================== Kalkulasi ===================== */
+const live = () => TX.filter(t => !t.deleted);
+const counted = t => t.type === 'expense' || (t.type === 'transfer' && (isLiab(t.to) || ACC[t.to].type === 'contact'));
+const spentParent = pid => live().filter(t => t.type === 'expense' && parentOf(t.cat).id === pid).reduce((s,t) => s + t.amt, 0);
+const spentSub = sid => live().filter(t => t.type === 'expense' && t.cat === sid).reduce((s,t) => s + t.amt, 0);
+const totalSpent = () => live().filter(counted).reduce((s,t) => s + t.amt, 0);
+const totalIncome = () => live().filter(t => t.type === 'income').reduce((s,t) => s + t.amt, 0);
+const budgetTotal = () => Object.values(BUDGET).reduce((a,b) => a + b, 0);
+const budgetedSpent = () => Object.keys(BUDGET).reduce((s,k) => s + spentParent(k), 0);
+const unbudgeted = () => CATS.expense.filter(p => !BUDGET[p.id] && p.id !== 'htg').map(p => [p, spentParent(p.id)]).filter(([,v]) => v > 0);
+const safePerDay = () => Math.max(0, budgetTotal() - budgetedSpent() - unbudgeted().reduce((s,[,v]) => s + v, 0)) / CYCLE.left;
+const status = (spent, budget) => { const p = budget ? spent / budget : 0; return p > 1 ? ['over','Lewat'] : p >= .8 ? ['warn','Waspada'] : ['ok','Aman']; };
+// Akun Hutang (loan): saldo transaksinya 0 setelah pencairan → tampilkan −sisa hutang (BR-10)
+const balance = a => ACC[a].type === 'loan' ? -DEBTS.filter(d => d.acc === a && d.kind === 'installment').reduce((s,d) => s + d.remaining, 0) : ACC[a].bal;
+const interestSuggest = (amt, pct) => Math.ceil(amt * pct / 100 / 500) * 500;
+
+/* ===================== Komponen ===================== */
+const M = v => `<span class="money num">${v}</span>`;
+const dayName = d => ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][new Date(d+'T00:00:00').getDay()];
+const dayLabel = d => `${dayName(d)}, ${+d.slice(8,10)} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+d.slice(5,7)-1]}`;
+const barHTML = (spent, budget) => { const [cls] = status(spent, budget); const w = budget ? Math.min(100, spent / budget * 100) : 0; return `<div class="bar ${cls==='ok'?'':cls}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(w)}"><i style="width:${w}%"></i></div>`; };
+const badge = (spent, budget) => { const [cls, label] = status(spent, budget); return `<span class="badge ${cls==='ok'?'':cls}">${cls==='over'?'⚠︎ ':cls==='warn'?'◔ ':'✓ '}${label}</span>`; };
+
+function txRow(t, nested) {
+  let icon, color, title, sub, amtCls = '', sign = '−';
+  if (t.type === 'transfer') { icon = '⇄'; color = '#94A3B8'; title = t.note || `${ACC[t.acc].name} → ${ACC[t.to].name}`; sub = `${ACC[t.acc].name} → ${ACC[t.to].name} · ${t.by} · ${t.d.slice(11,16)}`; amtCls = 'trf'; sign = ''; }
+  else { const c = CAT[t.cat]; icon = c.icon; color = c.color; title = t.note || c.name; sub = `${c.name} · ${ACC[t.acc].name} · ${t.by} · ${t.d.slice(11,16)}`; if (t.type === 'income') { amtCls = 'inc'; sign = '+'; } }
+  if (nested) return t.type === 'transfer'
+    ? `<div class="row sub"><span aria-hidden="true">↳</span><span class="grow">Diteruskan ke ${esc(ACC[t.to].name)}</span><span class="amt num trf">${M(rp(t.amt))}</span></div>`
+    : `<div class="row sub"><span aria-hidden="true">↳</span><span class="grow">Bunga · ${esc(ACC[t.acc].name)}</span><span class="amt num">${M('−'+rp(t.amt))}</span></div>`;
+  const kids = live().filter(k => k.linked === t.id);
+  return `<div class="row" role="listitem" aria-label="${esc(title)}, ${sign==='+'?'pemasukan':'pengeluaran'} ${fmt.format(t.amt)} rupiah">
+    <div class="ico" style="background:${color}22">${icon}</div>
+    <div class="grow"><div class="t1">${esc(title)}${kids.length?' <span title="punya baris bunga">🔗</span>':''}</div><div class="t2">${esc(sub)}</div></div>
+    <div class="amt num ${amtCls}">${M(sign+rp(t.amt))}</div></div>` + kids.map(k => txRow(k, true)).join('');
+}
+
+/* ---------- grafik SVG ---------- */
+function barChart(labels, values, opt = {}) {
+  const W = 340, H = opt.h || 170, pad = 28, max = Math.max(...values, 1), bw = (W - pad) / labels.length;
+  const ticks = [0, .5, 1].map(f => f * max);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opt.label||'Grafik batang')}">`;
+  ticks.forEach(v => { const y = H - 20 - (v / max) * (H - 40); s += `<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--border)"/><text x="0" y="${y+4}" font-size="9" fill="var(--text-2)">${compact(v)}</text>`; });
+  values.forEach((v, i) => { const h = (v / max) * (H - 40), x = pad + i * bw + bw * .18, y = H - 20 - h; const hi = v === max;
+    s += `<rect x="${x}" y="${y}" width="${bw*.64}" height="${h}" rx="4" fill="${hi?'var(--primary)':'color-mix(in srgb, var(--primary) 45%, transparent)'}"><title>${labels[i]}: ${rp(v)}</title></rect>`;
+    s += `<text x="${x + bw*.32}" y="${H-6}" font-size="9" text-anchor="middle" fill="var(--text-2)">${labels[i]}</text>`;
+    if (hi) s += `<text x="${x + bw*.32}" y="${y-4}" font-size="9" font-weight="700" text-anchor="middle" fill="var(--text)">${compact(v)}</text>`; });
+  return s + '</svg>';
+}
+function lineChart(labels, series, opt = {}) {
+  const W = 340, H = opt.h || 170, pad = 30, max = Math.max(...series.flatMap(s => s.values), 1), step = (W - pad - 8) / (labels.length - 1);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opt.label||'Grafik garis')}">`;
+  [0, .5, 1].forEach(f => { const y = H - 20 - f * (H - 36); s += `<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--border)"/><text x="0" y="${y+4}" font-size="9" fill="var(--text-2)">${compact(f*max)}</text>`; });
+  labels.forEach((l, i) => s += `<text x="${pad + i*step}" y="${H-5}" font-size="9" text-anchor="middle" fill="var(--text-2)">${l}</text>`);
+  series.forEach(se => { const pts = se.values.map((v, i) => [pad + i*step, H - 20 - (v / max) * (H - 36)]);
+    s += `<polyline fill="none" stroke="${se.color}" stroke-width="2.2" stroke-linejoin="round" points="${pts.map(p => p.join(',')).join(' ')}"/>`;
+    pts.forEach((p, i) => s += `<circle cx="${p[0]}" cy="${p[1]}" r="2.8" fill="${se.color}"><title>${labels[i]} · ${se.name}: ${rp(se.values[i])}</title></circle>`); });
+  return s + '</svg>' + `<div class="legend">${series.map(se => `<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join('')}</div>`;
+}
+function donut(data, opt = {}) {
+  const total = data.reduce((s, d) => s + d[1], 0), R = 52, C = 2 * Math.PI * R; let off = 0;
+  let s = `<div style="display:flex;gap:14px;align-items:center"><svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="${esc(opt.label||'Donat')}"><g transform="rotate(-90 70 70)">`;
+  data.forEach((d, i) => { const len = d[1] / total * C; s += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${i===data.length-1 && /lainnya/i.test(d[0]) ? '#94A3B8' : PAL[i % PAL.length]}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}"><title>${esc(d[0])}: ${rp(d[1])}</title></circle>`; off += len; });
+  s += `</g><text x="70" y="66" text-anchor="middle" font-size="10" fill="var(--text-2)">Total</text><text x="70" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text)">${compact(total)}</text></svg><div style="flex:1;font-size:12px;line-height:17px">`;
+  data.forEach((d, i) => s += `<div style="display:flex;gap:6px;align-items:center;padding:1px 0"><i style="width:9px;height:9px;border-radius:3px;flex-shrink:0;background:${i===data.length-1 && /lainnya/i.test(d[0]) ? '#94A3B8' : PAL[i % PAL.length]}"></i><span class="grow" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d[0])}</span><b class="num">${(d[1]/total*100).toLocaleString('id-ID',{maximumFractionDigits:1})}%</b></div>`);
+  return s + '</div></div>';
+}
+
+/* ===================== Layar ===================== */
+const screens = {};
+screens.home = () => {
+  const spent = totalSpent(), bt = budgetTotal();
+  const attention = Object.keys(BUDGET).map(k => [CAT[k], spentParent(k), BUDGET[k]]).filter(([,s,b]) => s / b >= .8).sort((a,b) => b[1]/b[2] - a[1]/a[2]);
+  const assets = Object.keys(ACC).filter(a => !isLiab(a) && ACC[a].type !== 'contact').reduce((s,a) => s + balance(a), 0);
+  const liab = -Object.keys(ACC).filter(a => isLiab(a) || ACC[a].type === 'contact').reduce((s,a) => s + Math.min(0, balance(a)), 0);
+  const recent = live().filter(t => !t.linked).sort((a,b) => b.d.localeCompare(a.d)).slice(0, 4);
+  return `
+  <div class="hdr"><button class="iconbtn" data-act="drawer" aria-label="Buka menu">☰</button><div style="flex:1;font-weight:700">Halo, ${ME} 👋</div>
+    <button class="iconbtn" data-act="priv" aria-label="${S.priv?'Tampilkan':'Sembunyikan'} nominal" aria-pressed="${S.priv}">${S.priv?'🙈':'👁'}</button></div>
+  <div class="period"><button class="iconbtn" aria-label="Siklus sebelumnya">‹</button><div><b>${CYCLE.label}</b><small>${CYCLE.range}</small></div><button class="iconbtn" aria-label="Siklus berikutnya">›</button></div>
+  <div class="banner" role="status">⚠︎ <span class="grow">2 transaksi belum masuk Kelompok</span><button class="link" data-act="report" data-id="r7" style="color:inherit">Perbaiki</button></div>
+  <section class="card" aria-label="Pengeluaran siklus ini">
+    <div class="overline">Pengeluaran siklus ini</div>
+    <div class="big num">${M(rp(spent))}</div>
+    <div class="muted">dari total budget ${M(rp(bt))} · ${Math.round(spent/bt*100)}%</div>
+    <div style="margin:10px 0 12px">${barHTML(spent, bt)}</div>
+    <div style="display:flex;justify-content:space-between;align-items:end"><div><div class="muted">Aman dibelanjakan</div><div style="font-size:18px;font-weight:800" class="num">${M(rp(safePerDay()))}<span class="muted"> /hari</span></div></div>
+    <div class="muted" style="text-align:right">hari ke-${CYCLE.day} dari ${CYCLE.days}<br>${CYCLE.left} hari lagi</div></div>
+  </section>
+  <section class="card"><div class="cardhead"><span class="overline">Tagihan & cicilan terdekat</span><button class="link" data-nav="debt">Semua ›</button></div>
+    ${[DEBTS[4], DEBTS[0], DEBTS[3]].map(d => `<button class="row" style="width:100%;text-align:left" data-act="debt" data-id="${d.id}"><div class="ico" style="background:var(--surface-2)">${d.icon}</div><div class="grow"><div class="t1">${d.name}</div><div class="t2">${d.dueSoon?'<span class="badge warn">◔ 4 hari lagi</span> ':''}${d.due}</div></div><div class="amt num">${M(rp(d.bill || d.inst))}</div></button>`).join('')}
+  </section>
+  <section class="card"><div class="cardhead"><span class="overline">Budget perlu perhatian</span><button class="link" data-nav="budget">Semua ›</button></div>
+    ${attention.length ? attention.map(([c,s,b]) => `<div style="padding:6px 0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="t1">${c.icon} ${c.name}</span>${badge(s,b)}</div>${barHTML(s,b)}<div class="t2" style="margin-top:4px">${s>b?`Lewat ${M(rp(s-b))}`:`Sisa ${M(rp(b-s))}`} dari ${M(rp(b))}</div></div>`).join('') : '<div class="muted">Semua budget aman 🎉</div>'}
+  </section>
+  <section class="card"><div class="cardhead"><span class="overline">Saldo</span><button class="link" data-nav="accounts">Akun ›</button></div>
+    <div class="grid3"><div><span class="muted">Aset</span><b class="num">${M(compact(assets))}</b></div><div><span class="muted">Hutang</span><b class="num">${M(compact(liab))}</b></div><div><span class="muted">Bersih</span><b class="num">${M(compact(assets-liab))}</b></div></div>
+  </section>
+  <section class="card"><div class="cardhead"><span class="overline">Transaksi terbaru</span><button class="link" data-nav="tx">Semua ›</button></div><div role="list">${recent.map(t => txRow(t)).join('')}</div></section>`;
+};
+
+screens.tx = () => {
+  const list = live().filter(t => !t.linked).sort((a,b) => b.d.localeCompare(a.d));
+  const days = [...new Set(list.map(t => t.d.slice(0,10)))];
+  const dayTotal = d => live().filter(t => t.d.startsWith(d) && counted(t)).reduce((s,t) => s + t.amt, 0);
+  let body;
+  if (S.txView === 'list') body = days.map(d => `<div class="dayhdr"><span>${dayLabel(d)}</span><span class="num">${M('−'+rp(dayTotal(d)))}</span></div><div class="card" style="padding:4px 14px" role="list">${list.filter(t => t.d.startsWith(d)).map(t => txRow(t)).join('')}</div>`).join('');
+  else {
+    const start = new Date('2026-11-25T00:00:00'); const cells = []; const lead = (start.getDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) cells.push('<div></div>');
+    const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const max = Math.max(...Array.from({length:30}, (_, i) => { const d = new Date(start); d.setDate(d.getDate()+i); return dayTotal(ymd(d)); }), 1);
+    for (let i = 0; i < 30; i++) { const d = new Date(start); d.setDate(d.getDate() + i); const k = ymd(d); const v = dayTotal(k); const fut = k > CYCLE.today;
+      cells.push(`<div class="d ${k===CYCLE.today?'today':''} ${fut?'future':''}" style="background:${v?`color-mix(in srgb, var(--primary) ${Math.round(8 + v/max*40)}%, var(--surface))`:''}" aria-label="${dayLabel(k)} ${v?rp(v):'tidak ada pengeluaran'}"><b>${d.getDate()}</b><span class="num">${v?M(compact(v)):''}</span></div>`); }
+    body = `<div class="card"><div class="cal">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(h => `<div class="h">${h}</div>`).join('')}${cells.join('')}</div><p class="muted" style="margin:10px 0 0">Intensitas warna = besar pengeluaran harian. Ketuk tanggal untuk melihat transaksinya.</p></div>`;
+  }
+  const inc = totalIncome(), exp = totalSpent();
+  return `<div class="hdr"><h1>Transaksi</h1><div><button class="iconbtn" aria-label="Cari">🔍</button><button class="iconbtn" aria-label="Filter">⚙︎</button></div></div>
+  <div class="period"><button class="iconbtn" aria-label="Siklus sebelumnya">‹</button><div><b>${CYCLE.label}</b><small>${CYCLE.range}</small></div><button class="iconbtn" aria-label="Siklus berikutnya">›</button></div>
+  <div class="card grid3"><div><span class="muted">Pemasukan</span><b class="num" style="color:var(--income)">${M(compact(inc))}</b></div><div><span class="muted">Pengeluaran</span><b class="num">${M(compact(exp))}</b></div><div><span class="muted">Selisih</span><b class="num">${M(compact(inc-exp))}</b></div></div>
+  <div class="seg" role="tablist"><button role="tab" aria-selected="${S.txView==='list'}" data-act="txview" data-id="list">Daftar</button><button role="tab" aria-selected="${S.txView==='cal'}" data-act="txview" data-id="cal">Kalender</button></div>
+  <div class="chips" style="margin-bottom:4px"><span class="chip" aria-pressed="true">Semua</span><span class="chip">Pengeluaran</span><span class="chip">Pemasukan</span><span class="chip">Transfer</span><span class="chip">Paylater</span><span class="chip">Belum sinkron</span></div>
+  ${body}`;
+};
+
+screens.budget = () => {
+  const bt = budgetTotal(), bs = budgetedSpent();
+  let list = '';
+  if (S.budgetView === 'kategori') {
+    list = Object.keys(BUDGET).map(k => { const c = CAT[k], s = spentParent(k), b = BUDGET[k]; const subs = c.subs.filter(([sid]) => SUBBUDGET[sid] || spentSub(sid));
+      return `<div class="card" style="padding:12px 14px"><button style="width:100%;text-align:left" data-act="expand" data-id="${k}" aria-expanded="${!!S.expanded[k]}">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="ico" style="width:34px;height:34px;font-size:16px;background:${c.color}22">${c.icon}</div><span class="t1 grow">${c.name}</span>${badge(s,b)}</div>
+        ${barHTML(s,b)}<div style="display:flex;justify-content:space-between;margin-top:6px" class="t2"><span class="num">${M(rp(s))} / ${M(rp(b))}</span><span>${s>b?`<b style="color:var(--danger)">Lewat ${M(rp(s-b))}</b>`:`Sisa ${M(rp(b-s))}`}</span></div></button>
+        ${S.expanded[k] && subs.length ? `<div style="margin-top:8px;border-top:1px solid var(--border);padding-top:6px">${subs.map(([sid,sn]) => { const ss = spentSub(sid), sb = SUBBUDGET[sid]; return `<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0 4px 44px"><span>↳ ${sn}</span><span class="num">${M(rp(ss))}${sb?` / ${M(compact(sb))}`:''}</span></div>`; }).join('')}</div>` : ''}</div>`; }).join('');
+  } else {
+    const groups = {}; Object.keys(BUDGET).forEach(k => { const g = CAT[k].group; groups[g] = groups[g] || [0,0]; groups[g][0] += spentParent(k); groups[g][1] += BUDGET[k]; });
+    list = `<div class="card">${Object.entries(groups).map(([g,[s,b]]) => `<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b style="font-size:13px">${g}</b>${badge(s,b)}</div>${barHTML(s,b)}<div class="t2" style="margin-top:4px">${M(rp(s))} / ${M(rp(b))}</div></div>`).join('')}</div>`;
+  }
+  const ub = unbudgeted();
+  return `<div class="hdr"><h1>Budget</h1><button class="iconbtn" data-act="editbudget" aria-label="Atur budget">✏️</button></div>
+  <div class="period"><button class="iconbtn" aria-label="Siklus sebelumnya">‹</button><div><b>${CYCLE.label}</b><small>${CYCLE.range}</small></div><button class="iconbtn" aria-label="Siklus berikutnya">›</button></div>
+  <section class="card"><div class="overline">Ringkasan</div><div class="big num" style="font-size:24px">${M(rp(bs))} <span class="muted" style="font-size:14px">/ ${M(rp(bt))}</span></div>
+    <div style="margin:8px 0">${barHTML(bs,bt)}</div><div class="muted">Sisa ${M(rp(bt-bs))} · aman ${M(rp(safePerDay()))}/hari · ${CYCLE.left} hari lagi</div></section>
+  <div class="overline" style="margin:4px 0 8px">Per kategori & subkategori</div>
+  ${list}
+  ${ub.length ? `<div class="overline" style="margin:16px 0 6px">Tanpa budget</div><div class="card" style="padding:4px 14px">${ub.map(([c,v]) => `<div class="row"><div class="ico" style="background:${c.color}22">${c.icon}</div><span class="grow t1">${c.name}</span><span class="amt num">${M(rp(v))}</span></div>`).join('')}</div>` : ''}
+  <div class="overline" style="margin:16px 0 6px">Kewajiban tetap (dari Hutang)</div>
+  <div class="card" style="padding:4px 14px">${DEBTS.filter(d => d.inst).map(d => `<div class="row"><div class="ico" style="background:var(--surface-2)">${d.icon}</div><div class="grow"><div class="t1">${d.name}</div><div class="t2">Jatuh tempo ${d.due}</div></div><span class="badge gray">Belum</span><span class="amt num">${M(compact(d.inst))}</span></div>`).join('')}</div>`;
+};
+
+screens.editbudget = () => `<div class="hdr"><button class="iconbtn" data-nav="budget" aria-label="Kembali">‹</button><h1 style="flex:1">Atur budget</h1><button class="link" data-nav="budget">Selesai</button></div>
+  <div class="chips" style="margin-bottom:12px"><button class="chip">⧉ Salin dari bulan lalu</button><button class="chip">≈ Isi dari rata-rata 3 bulan</button></div>
+  <div class="seg"><button aria-selected="true">Setiap bulan</button><button aria-selected="false">Desember saja</button></div>
+  ${CATS.expense.filter(c => c.id !== 'htg').map(c => `<div class="card" style="padding:12px 14px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">${c.icon}</span><span class="grow t1">${c.name}</span>
+    <label class="field" style="margin:0;min-height:40px;width:140px"><span class="muted">Rp</span><input inputmode="numeric" aria-label="Budget ${c.name}" value="${BUDGET[c.id]?fmt.format(BUDGET[c.id]):''}" placeholder="0" style="text-align:right;min-height:38px"></label></div>
+    <div class="chips" style="margin-top:8px"><span class="chip" style="min-height:28px;font-size:12px">Bulan lalu ${compact((REKAP.find(r => r[0]===c.group)||[0,[0]])[1].slice(-1)[0])}</span><span class="chip" style="min-height:28px;font-size:12px">Rata² 3 bln ${compact(((REKAP.find(r => r[0]===c.group)||[0,[0,0,0]])[1].slice(-4,-1).reduce((a,b)=>a+b,0))/3)}</span></div></div>`).join('')}
+  <p class="muted">Saran memakai rata-rata Kelompok dari data 2026 (contoh). Di aplikasi: per kategori, dihitung report engine.</p>`;
+
+screens.debt = () => {
+  const out = d => d.kind === 'installment' ? d.remaining : -balance(d.acc);
+  const total = DEBTS.reduce((s,d) => s + Math.max(0, out(d)), 0);
+  const sect = (title, kind) => `<div class="overline" style="margin:14px 0 6px">${title}</div>` + DEBTS.filter(d => d.kind === kind).map(d => {
+    const o = out(d); let detail = '', prog = 0;
+    if (kind === 'credit_line') { prog = o / ACC[d.acc].limit; detail = `Limit terpakai ${Math.round(prog*100)}% dari ${compact(ACC[d.acc].limit)} · jatuh tempo ${d.due}`; }
+    if (kind === 'installment') { prog = 1 - d.remaining / d.principal; detail = `Cicilan ke-${d.n}/${d.of} · ${compact(d.inst)}/bln · ${d.due}`; }
+    if (kind === 'personal') detail = 'Saya berhutang · terakhir bayar Rp 200.000 hari ini';
+    return `<button class="card" style="width:100%;text-align:left;display:block" data-act="debt" data-id="${d.id}"><div style="display:flex;gap:10px;align-items:center"><div class="ico" style="background:var(--surface-2)">${d.icon}</div><div class="grow"><div class="t1">${d.name}</div><div class="t2">${detail}</div></div>${d.dueSoon?'<span class="badge warn">◔ Segera</span>':'<span class="badge gray">Lancar</span>'}</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 6px"><span class="muted">Sisa</span><b class="num" style="font-size:18px">${M(rp(o))}</b></div>${kind!=='personal'?`<div class="bar"><i style="width:${Math.min(100,prog*100)}%"></i></div>`:''}</button>`; }).join('');
+  return `<div class="hdr"><button class="iconbtn" data-nav="home" aria-label="Kembali">‹</button><h1 style="flex:1">Hutang & Piutang</h1><button class="iconbtn" aria-label="Tambah hutang">＋</button></div>
+  <section class="card"><div class="overline">Total hutang</div><div class="big num">${M(rp(total))}</div><div class="muted">Piutang ${M('Rp 0')} · bulan ini harus bayar ${M(rp(DEBTS.reduce((s,d) => s + (d.inst || d.bill || 0), 0)))}</div>
+  <div class="muted" style="margin-top:6px">Total bunga 2026 (semua akun) ${M(rp(9233000))}</div></section>
+  <div class="seg"><button aria-selected="true">Aktif</button><button aria-selected="false">Lunas</button></div>
+  ${sect('Paylater & kartu','credit_line')}${sect('Cicilan','installment')}${sect('Pribadi','personal')}`;
+};
+
+screens.debtdetail = () => {
+  const d = DEBTS.find(x => x.id === S.debt) || DEBTS[2];
+  if (d.kind !== 'installment') {
+    const acc = ACC[d.acc]; const bunga = live().filter(t => t.acc === d.acc && t.cat === 'bng').reduce((s,t) => s + t.amt, 0); const usage = live().filter(t => t.acc === d.acc && t.type === 'expense' && t.cat !== 'bng').reduce((s,t) => s + t.amt, 0);
+    return `<div class="hdr"><button class="iconbtn" data-nav="debt" aria-label="Kembali">‹</button><h1 style="flex:1">${d.icon} ${d.name}</h1></div>
+    <section class="card"><div class="overline">${d.kind==='personal'?'Saya berhutang':'Sisa tagihan'}</div><div class="big num">${M(rp(-acc.bal))}</div>${acc.limit?`<div class="muted">Limit ${M(rp(acc.limit))} · jatuh tempo ${d.due}</div><div style="margin-top:8px" class="bar"><i style="width:${-acc.bal/acc.limit*100}%"></i></div>`:''}</section>
+    ${d.kind==='credit_line'?`<section class="card"><div class="overline">Siklus ini</div><div class="grid3" style="margin-top:8px"><div><span class="muted">Pemakaian</span><b class="num">${M(compact(usage))}</b></div><div><span class="muted">Bunga</span><b class="num">${M(compact(bunga))}</b></div><div><span class="muted">% bunga</span><b class="num">${usage?(bunga/usage*100).toLocaleString('id-ID',{maximumFractionDigits:1}):0}%</b></div></div><p class="muted" style="margin:10px 0 0">Bunga default akun: ${(acc.interest||0).toLocaleString('id-ID')}% ·diatur di Akun › ${acc.name}</p></section>`:''}
+    <button class="btn pri" style="width:100%" data-act="pay" data-id="${d.id}">${d.kind==='personal'?'Bayar hutang ke '+d.name:'Bayar tagihan'}</button>
+    <div class="overline" style="margin:16px 0 6px">Riwayat</div><div class="card" style="padding:4px 14px" role="list">${live().filter(t => (t.acc===d.acc||t.to===d.acc) && !t.linked).sort((a,b)=>b.d.localeCompare(a.d)).map(t => txRow(t)).join('') || '<p class="muted">Belum ada</p>'}</div>`;
+  }
+  const rows = []; for (let i = Math.max(1, d.n - 2); i <= Math.min(d.of, d.n + 3); i++) { const paid = i < d.n; const cur = i === d.n; rows.push(`<div class="row"><div class="grow"><div class="t1">Cicilan ke-${i}</div><div class="t2">${cur?d.due:paid?'Dibayar':'Akan datang'}</div></div><span class="badge ${paid?'':cur&&d.dueSoon?'warn':'gray'}">${paid?'✓ Lunas':cur?(d.dueSoon?'◔ Jatuh tempo':'Belum'):'Akan datang'}</span><span class="amt num">${M(compact(d.inst))}</span></div>`); }
+  return `<div class="hdr"><button class="iconbtn" data-nav="debt" aria-label="Kembali">‹</button><h1 style="flex:1">${d.icon} ${d.name}</h1></div>
+  <section class="card"><div class="overline">Sisa hutang</div><div class="big num">${M(rp(d.remaining))}</div><div class="muted">Terbayar ${Math.round((1-d.remaining/d.principal)*100)}% dari ${M(rp(d.principal))} · ${d.of-d.n+1} cicilan lagi</div><div class="bar" style="margin-top:8px"><i style="width:${(1-d.remaining/d.principal)*100}%"></i></div></section>
+  <button class="btn pri" style="width:100%" data-act="pay" data-id="${d.id}">Bayar ${rp(d.inst)}</button>
+  <div class="seg" style="margin-top:12px"><button aria-selected="true">Jadwal</button><button aria-selected="false">Riwayat</button><button aria-selected="false">Info</button></div>
+  <div class="card" style="padding:4px 14px">${rows.join('')}</div>
+  <p class="muted">Pembayaran dicatat sebagai Pengeluaran <b>${catPath(d.cat)}</b> (pokok) dengan catatan "<b>${d.name}</b>"${d.bungaPart ? ` + baris <b>Bunga</b> ${rp(d.bungaPart)}` : ''} → di export sama dengan pola data lama; di laporan pokok masuk Kelompok HUTANG, bunga masuk kategori Bunga.</p>`;
+};
+
+screens.reports = () => `<div class="hdr"><h1>Laporan</h1><button class="iconbtn" aria-label="Export laporan">⤓</button></div>
+  <div class="overline" style="margin:6px 0 8px">Seperti di Excel</div><div class="grid2">${REPORTS.filter(r => r[4]).map(rc).join('')}</div>
+  <div class="overline" style="margin:18px 0 8px">Laporan tambahan</div><div class="grid2">${REPORTS.filter(r => !r[4]).map(rc).join('')}</div>`;
+const rc = r => `<button class="rcard" data-act="report" data-id="${r[0]}"><span class="e" aria-hidden="true">${r[1]}</span><b>${r[2]}</b><small>${r[3]}</small></button>`;
+
+const reportShell = (title, filters, content) => `<div class="hdr"><button class="iconbtn" data-nav="reports" aria-label="Kembali">‹</button><h1 style="flex:1;font-size:18px">${title}</h1><button class="iconbtn" aria-label="Export ke Excel">⤓</button></div>
+  <div class="chips" style="margin-bottom:12px">${filters.map((f,i) => `<span class="chip" aria-pressed="${i===0}">${f} ▾</span>`).join('')}</div>${content}`;
+const REPORT_VIEWS = {
+  r1: () => reportShell('Laporan Bulanan', ['2026','Januari','Semua akun'], `<section class="card"><div class="overline">Pengeluaran Januari 2026</div><div class="muted">25 Des 2025 s/d 24 Jan 2026</div><div class="grid2" style="margin-top:8px"><div><span class="muted">Total</span><div class="big num" style="font-size:22px">${M(rp(55641000))}</div></div><div><span class="muted">Transaksi</span><div class="big num" style="font-size:22px">359</div></div></div></section>
+    <section class="card"><div class="overline" style="margin-bottom:8px">Per Kelompok</div>${donut([...JANK].sort((a,b)=>b[1]-a[1]).slice(0,8).concat([['Kelompok lainnya',[...JANK].sort((a,b)=>b[1]-a[1]).slice(8).reduce((s,x)=>s+x[1],0)]]), {label:'Komposisi Januari'})}
+    <table class="tbl" style="margin-top:10px"><thead><tr><th>Kelompok</th><th>Jumlah (Rp)</th><th>%</th></tr></thead><tbody>${JANK.map(([k,v]) => `<tr><td>${k}</td><td class="num">${fmt.format(v)}</td><td class="num">${(v/55641000*100).toLocaleString('id-ID',{maximumFractionDigits:1})}%</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${fmt.format(55641000)}</td><td>100%</td></tr></tfoot></table></section>
+    <section class="card"><div class="overline" style="margin-bottom:6px">Transaksi (359)</div><div class="scrollx"><table class="tbl"><thead><tr><th>No</th><th>Tanggal</th><th>Akun</th><th>Category</th><th>Catatan</th><th>Jumlah</th><th>Kategori</th><th>Kelompok</th></tr></thead><tbody><tr><td>1</td><td>24/01 20:26</td><td>Shopee paylater</td><td>Bunga</td><td>Bakso enggal</td><td class="num">61.000</td><td>Bunga</td><td>Pemakaian Paylater</td></tr><tr><td>2</td><td>24/01 20:26</td><td>Shopee paylater</td><td>Hiburan › Weekend</td><td>Bakso enggal</td><td class="num">338.000</td><td>Weekend</td><td>HIBURAN</td></tr><tr><td>3</td><td>24/01 19:57</td><td>Rika</td><td>Hiburan › Jajan makanan</td><td>Jajan alfa</td><td class="num">50.000</td><td>Jajan makanan</td><td>HIBURAN</td></tr><tr><td colspan="8" style="text-align:center;color:var(--text-2)">… 356 baris lagi</td></tr></tbody></table></div></section>`),
+  r2: () => { const tot = TREN.reduce((s,r)=>s+r[1],0), act = TREN.filter(r=>r[1]>0).length; return reportShell('Tren Bulanan', ['2026','Semua akun'], `
+    <div class="grid3 card"><div><span class="muted">Total</span><b class="num">${M(compact(tot))}</b></div><div><span class="muted">Rata²/bln</span><b class="num">${M(compact(tot/act))}</b></div><div><span class="muted">Tertinggi</span><b class="num">Okt</b></div></div>
+    <section class="card"><div class="overline" style="margin-bottom:6px">Total pengeluaran per bulan</div>${barChart(TREN.map(r=>r[0]), TREN.map(r=>r[1]), {label:'Total pengeluaran per bulan 2026'})}</section>
+    <section class="card"><div class="scrollx"><table class="tbl"><thead><tr><th>Bulan</th><th>Total (Rp)</th><th>Trx</th><th>vs bln lalu</th></tr></thead><tbody>${TREN.map((r,i) => `<tr><td>${r[0]}</td><td class="num">${fmt.format(r[1])}</td><td class="num">${r[2]}</td><td class="num" style="color:${i&&r[1]&&TREN[i-1][1]?(r[1]>TREN[i-1][1]?'var(--danger)':'var(--income)'):'inherit'}">${i&&r[1]&&TREN[i-1][1]?((r[1]-TREN[i-1][1])/TREN[i-1][1]*100).toLocaleString('id-ID',{maximumFractionDigits:1,signDisplay:'always'})+'%':'–'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${fmt.format(tot)}</td><td class="num">${TREN.reduce((s,r)=>s+r[2],0)}</td><td></td></tr><tr><td>Rata-rata</td><td class="num">${fmt.format(Math.round(tot/act*100)/100)}</td><td></td><td class="muted" style="font-weight:400">÷ ${act} bln</td></tr></tfoot></table></div></section>
+    <section class="card"><div class="overline">Pergerakan per kelompok / kategori</div><div class="chips" style="margin:8px 0"><span class="chip" aria-pressed="true">HIBURAN ▾</span><span class="chip" aria-pressed="true">Jajan makanan ▾</span></div>
+    ${lineChart(TREN.slice(0,11).map(r=>r[0]), [{name:'HIBURAN',color:'#BE185D',values:PERGERAKAN.map(p=>p[0])},{name:'Jajan makanan',color:'#0F766E',values:PERGERAKAN.map(p=>p[1])}], {label:'Hiburan vs Jajan makanan'})}</section>`); },
+  r3: () => reportShell('Komposisi Pengeluaran', ['November 2026','Semua akun'], `<section class="card"><div class="overline">Total · 25 Okt – 24 Nov 2026</div><div class="big num" style="font-size:24px">${M(rp(15765000))}</div></section>
+    <section class="card"><div class="overline" style="margin-bottom:8px">Per kategori (8 terbesar + lainnya)</div>${donut(PIEK, {label:'Pengeluaran per kategori November'})}</section>
+    <section class="card"><div class="overline" style="margin-bottom:8px">Per kelompok</div>${donut(PIEG, {label:'Pengeluaran per kelompok November'})}</section>
+    <section class="card"><div class="overline" style="margin-bottom:6px">Peringkat kategori</div><table class="tbl"><thead><tr><th>#  Kategori</th><th>Jumlah</th><th>%</th></tr></thead><tbody>${RANK.map((r,i) => `<tr><td>${i+1}. ${r[0]}<div class="t2">${r[1]}</div></td><td class="num">${fmt.format(r[2])}</td><td class="num">${(r[2]/15765000*100).toLocaleString('id-ID',{maximumFractionDigits:1})}%</td></tr>`).join('')}<tr><td colspan="3" style="text-align:center;color:var(--text-2)">… 24 kategori lagi</td></tr></tbody></table></section>`),
+  r4: () => { const max = Math.max(...REKAP.flatMap(r => r[1])); return reportShell('Rekap Kategori', ['2026','Per Kelompok','Heatmap'], `<section class="card" style="padding:12px 0 12px 12px"><div class="scrollx" style="margin:0;padding:0"><table class="tbl"><thead><tr><th>Kelompok</th>${TREN.slice(0,11).map(r=>`<th>${r[0]}</th>`).join('')}<th>Total</th><th>Rata²</th></tr></thead><tbody>${REKAP.map(r => `<tr><td>${r[0]}</td>${r[1].map(v => `<td class="num" style="background:${v?`color-mix(in srgb, var(--primary) ${Math.round(4+v/max*40)}%, var(--surface))`:''}">${v?compact(v):'–'}</td>`).join('')}<td class="num"><b>${compact(r[2])}</b></td><td class="num">${compact(r[3])}</td></tr>`).join('')}</tbody><tfoot><tr><td>TOTAL</td>${TREN.slice(0,11).map(r=>`<td class="num">${compact(r[1])}</td>`).join('')}<td class="num">${compact(538920200)}</td><td class="num">${compact(48992745)}</td></tr></tfoot></table></div></section><p class="muted">Rata-rata = total ÷ jumlah bulan yang ada pengeluarannya (11). Ketuk sel untuk melihat transaksinya.</p>`); },
+  r5: () => reportShell('Detail Kategori', ['2026'], `<section class="card"><p class="muted" style="margin:0">Matriks hirarkis Kelompok → Kategori → Subtotal, kolom Jan–Des, Total, Rata-rata, % total. Contoh: <b>KPR BCA</b> Jan 10.000.000 · <b>Subtotal HUTANG</b> Jan 22.280.000 (43,5% dari total tahun). Spesifikasi: PRD R5.</p></section>`),
+  r6: () => { const u = PL.reduce((s,p)=>s+p[1],0), b = PL.reduce((s,p)=>s+p[2],0), pay = PL.reduce((s,p)=>s+p[3],0); return reportShell('Paylater & Kartu Kredit', ['Shopee paylater','Semua akun paylater','Setahun 2026'], `
+    <section class="card"><div class="overline">Total bunga semua akun · 2026</div><div class="big num" style="font-size:22px">${M(rp(9233000))}</div><div class="muted">Shopee paylater ${M(rp(b))} · akun lain ${M(rp(9233000 - b))} — jumlah semua transaksi kategori Bunga</div></section>
+    <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><span class="muted">Pemakaian (tanpa bunga)</span><b class="num" style="display:block">${M(rp(u))}</b></div><div><span class="muted">Bunga</span><b class="num" style="display:block">${M(rp(b))}</b></div><div><span class="muted">Bunga thd pemakaian</span><b class="num" style="display:block">${(b/u*100).toLocaleString('id-ID',{maximumFractionDigits:1})}%</b></div><div><span class="muted">Pembayaran tagihan</span><b class="num" style="display:block">${M(rp(pay))}</b></div><div><span class="muted">Transaksi</span><b class="num" style="display:block">${PL.reduce((s,p)=>s+p[4],0)}</b></div><div><span class="muted">Sisa tagihan kini</span><b class="num" style="display:block">${M(rp(8812500))}</b></div></div>
+    <section class="card"><div class="overline" style="margin-bottom:6px">Pemakaian vs pembayaran tagihan</div>${lineChart(PL.map(p=>p[0]), [{name:'Pemakaian',color:'#EA580C',values:PL.map(p=>p[1])},{name:'Pembayaran',color:'#0F766E',values:PL.map(p=>p[3])}])}</section>
+    <section class="card"><div class="overline" style="margin-bottom:6px">Bunga per bulan</div>${lineChart(PL.map(p=>p[0]), [{name:'Bunga',color:'#65A30D',values:PL.map(p=>p[2])}], {h:130})}</section>
+    <section class="card"><div class="scrollx"><table class="tbl"><thead><tr><th>Bulan</th><th>Pemakaian</th><th>Bunga</th><th>Total</th><th>Bayar</th><th>Trx</th></tr></thead><tbody>${PL.map(p => `<tr><td>${p[0]}</td><td class="num">${fmt.format(p[1])}</td><td class="num">${fmt.format(p[2])}</td><td class="num">${fmt.format(p[1]+p[2])}</td><td class="num">${fmt.format(p[3])}</td><td class="num">${p[4]}</td></tr>`).join('')}</tbody></table></div></section>
+    <p class="muted">Di Excel sheet ini berisi #VALUE!. Angka di sini dari reference implementation (golden-values.json).</p>`); },
+  r7: () => reportShell('Kesehatan Data', ['Semua data'], `<section class="card">${[['🧾','Transaksi di data','7.024',''],['✅','Dihitung sebagai pengeluaran','6.573',''],['⇄','Transfer antar akun (diabaikan)','369',''],['💰','Bukan pengeluaran (pemasukan)','82',''],['⚠︎','Belum dipetakan','2 · Rp 34.000','over'],['👯','Dugaan duplikat','0',''],['☁︎','Belum tersinkron','0','']].map(([i,l,v,c]) => `<div class="row"><span class="ico" style="background:var(--surface-2)">${i}</span><span class="grow">${l}</span><b class="num" style="color:${c?'var(--danger)':'inherit'}">${v}</b></div>`).join('')}</section>
+    <section class="card"><div class="overline" style="margin-bottom:6px">Belum dipetakan</div><div class="row"><div class="grow"><div class="t1">Others (tanpa subkategori)</div><div class="t2">2 transaksi · Rp 34.000</div></div><button class="chip" aria-pressed="true">Pilih Kelompok</button></div></section>`),
+};
+screens.report = () => (REPORT_VIEWS[S.report] || (() => { const r = REPORTS.find(x => x[0] === S.report); return reportShell(r[2], ['2026'], `<section class="card"><div style="font-size:40px">${r[1]}</div><p>${r[3]}</p><p class="muted">Laporan tambahan (P1). Isi & susunan: PRD §7.7 ${r[0].toUpperCase()} dan UI-UX §5.6.</p></section>`); }))();
+
+screens.accounts = () => {
+  const loans = Object.keys(ACC).filter(a => ACC[a].type === 'loan');
+  const groups = [['Kas & Bank',['jody','rika','dompet','bca','jago']],['Tabungan & Investasi',['tab','saham']],['Paylater & Kartu Kredit',['spl','jfc']],['Hutang',loans]];
+  const subOf = a => { if (ACC[a].type === 'loan') { const d = DEBTS.find(x => x.acc === a && x.kind === 'installment' && x.remaining > 0); return d ? `Cicilan berikut ${d.due} · ${compact(d.inst)}` : 'Belum ada pinjaman aktif'; }
+    return ({personal:'Dompet anggota',cash:'Tunai',bank:'Bank',savings:'Tabungan',investment:'Investasi',paylater:'Paylater · bunga '+(ACC[a].interest||0).toLocaleString('id-ID')+'%'})[ACC[a].type]; };
+  return `<div class="hdr"><button class="iconbtn" data-nav="home" aria-label="Kembali">‹</button><h1 style="flex:1">Akun</h1><button class="iconbtn" aria-label="Tambah akun">＋</button></div>` +
+    groups.map(([g, ids]) => `<div class="overline" style="margin:12px 0 6px;display:flex;justify-content:space-between">${g}${g==='Hutang'?'<button class="link" data-act="newloan" style="min-height:20px">＋ Pinjaman baru</button>':''}</div><div class="card" style="padding:4px 14px">${ids.map(a => `<div class="row"><div class="ico" style="background:var(--surface-2)">${ACC[a].icon}</div><div class="grow"><div class="t1">${ACC[a].name}${a===MAIN_ACC?' <span class="badge gray">rekening utama</span>':''}</div><div class="t2">${subOf(a)}</div></div><div class="amt num" style="color:${balance(a)<0?'var(--danger)':'inherit'}">${M(rp(balance(a)))}</div></div>`).join('')}</div>`).join('') +
+    `<p class="muted">Akun grup Hutang menampilkan sisa hutang dari jadwal pembayaran. Kontak (Ongky, dll.) tampil di menu Hutang.</p>`;
+};
+screens.categories = () => `<div class="hdr"><button class="iconbtn" data-nav="home" aria-label="Kembali">‹</button><h1 style="flex:1">Kategori & Kelompok</h1></div>
+  <div class="seg"><button aria-selected="true">Pengeluaran</button><button aria-selected="false">Pemasukan</button><button aria-selected="false">Kelompok</button><button aria-selected="false">Aturan</button></div>
+  ${CATS.expense.map(c => `<div class="card" style="padding:10px 14px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">${c.icon}</span><span class="grow t1">${c.name}${c.system?' 🔒':''}</span><span class="badge gray">${c.group}</span></div>${c.subs.length?`<div class="t2" style="margin:6px 0 0 30px;white-space:normal">${c.subs.map(s=>s[1]).join(' · ')}</div>`:''}</div>`).join('')}`;
+screens.io = () => `<div class="hdr"><button class="iconbtn" data-nav="home" aria-label="Kembali">‹</button><h1 style="flex:1">Import / Export</h1></div>
+  <section class="card"><div class="overline">Export data</div><p class="muted">Format sama dengan sheet <b>Data</b> di Tracker Excel (11 kolom: Date, Account, Category, Subcategory, Note, IDR, Income/Expense, Description, Amount, Currency, Account). Tempel ke sel A1.</p>
+    <div class="chips"><span class="chip" aria-pressed="true">Semua</span><span class="chip">Tahun ini</span><span class="chip">Siklus ini</span><span class="chip">Kustom</span></div>
+    <div class="chips" style="margin-top:8px"><span class="chip" aria-pressed="true">.xlsx</span><span class="chip">.csv</span></div>
+    <button class="btn pri" style="width:100%;margin-top:12px">⤓ Unduh Capung_Data.xlsx</button></section>
+  <section class="card"><div class="overline">Import dari Money Manager / Tracker</div>
+    ${['Unggah file .xlsx/.csv','Pratinjau & cek kolom','Pemetaan akun (tipe & saldo kini)','Kategori & Kelompok','Pasangan bunga paylater (481 ditautkan)','Konfirmasi','Selesai · bisa dibatalkan'].map((s,i) => `<div class="step"><span class="n">${i+1}</span><span>${s}</span></div>`).join('')}
+    <button class="btn sec" style="width:100%;margin-top:8px">Pilih file…</button></section>`;
+screens.settings = () => `<div class="hdr"><button class="iconbtn" data-nav="home" aria-label="Kembali">‹</button><h1 style="flex:1">Pengaturan</h1></div>
+  <section class="card"><div class="overline">Siklus bulanan</div><div class="field"><span class="grow">Mulai tanggal</span><b>25</b></div><p class="muted">Januari 2026 = 25 Des 2025 – 24 Jan 2026</p></section>
+  <section class="card"><div class="overline">Mode hitung</div><div class="field"><span class="grow">Paylater</span><b>Seperti Excel</b></div><p class="muted">Belanja paylater masuk ke kategori belanjanya; bunga masuk kategori <b>Bunga</b> sehingga total bunga semua akun bisa dilihat.</p></section>
+  <section class="card"><div class="overline">Label laporan</div><div class="field"><span class="grow">Transfer ke paylater</span><b>Fintech Jody</b></div><div class="field"><span class="grow">Transfer ke kontak</span><b>Utang Personal</b></div></section>`;
+
+/* ===================== Quick Add ===================== */
+const MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const MAIN_ACC = 'jody';   // rekening utama anggota yang login (FR-ACC-08)
+const ymdOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addMonths = (iso, k) => { const [y,m,d] = iso.split('-').map(Number); const dt = new Date(y, m-1+k, 1); dt.setDate(Math.min(d, new Date(dt.getFullYear(), dt.getMonth()+1, 0).getDate())); return ymdOf(dt); };
+const addDays = (iso, k) => { const [y,m,d] = iso.split('-').map(Number); return ymdOf(new Date(y, m-1, d+k)); };
+const shortDate = iso => `${+iso.slice(8,10)} ${MON[+iso.slice(5,7)-1]}`;
+const evalExpr = s => { const e = (s || '').replace(/[+\-×÷]$/, ''); if (!e) return 0; try { const v = Function('"use strict";return (' + e.replace(/×/g,'*').replace(/÷/g,'/') + ')')(); return Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0; } catch { return 0; } };
+const fmtExpr = e => esc(e.replace(/\d+/g, m => fmt.format(+m))).replace(/-/g, ' − ').replace(/([+×÷])/g, ' $1 ');
+const hasEmoji = s => /^\p{Extended_Pictographic}/u.test(s);
+const chipLabel = id => hasEmoji(CAT[id].name) ? CAT[id].name : `${CAT[id].icon} ${CAT[id].name}`;
+function topCats(kind) {   // FR-TX-04: 3 kategori paling sering
+  const cnt = {}; live().filter(t => t.type === kind && !t.linked && !CAT[t.cat].system).forEach(t => cnt[t.cat] = (cnt[t.cat] || 0) + 1);
+  const def = kind === 'income' ? ['gji','lmb','bon'] : ['jaj','kum','mkj'];
+  return [...new Set([...Object.entries(cnt).sort((a,b) => b[1]-a[1]).map(e => e[0]), ...def])].slice(0, 3);
+}
+const isLoanIncome = q => q.type === 'income' && ACC[q.acc].type === 'loan';
+const showBunga = q => q.type === 'expense' && (q.debt || ['paylater','credit_card'].includes(ACC[q.acc].type));
+const bungaAuto = q => ACC[q.acc].interest ? interestSuggest(evalExpr(q.ex.amt), ACC[q.acc].interest) : 0;
+const bungaVal = q => q.intTouched ? evalExpr(q.ex.int) : bungaAuto(q);
+const schedule = q => { const inst = evalExpr(q.ex.inst), n = q.freq === 'Sekali' ? 1 : q.n; return Array.from({length:n}, (_, i) => ({ due: q.freq === 'Mingguan' ? addDays(q.start, 7*i) : addMonths(q.start, i), amt: inst })); };
+const FIELD_NAME = {amt:'Nominal', int:'Bunga', inst:'Cicilan'};
+
+function openQA(preset = {}) {
+  S.qa = Object.assign({type:'expense', focus:'amt', intTouched:false, note:'', cat:null, acc:MAIN_ACC, to:null, debt:null, n:12, freq:'Bulanan', start:addMonths(CYCLE.today, 1), err:''}, preset);
+  S.qa.ex = Object.assign({amt:'', int:'', inst:''}, preset.ex || {});
+  renderOverlay();
+}
+const numField = (q, key, value) => `<button class="numf ${q.focus===key?'on':''}" data-act="focus" data-id="${key}" aria-label="${FIELD_NAME[key]} ${fmt.format(value)} rupiah${q.focus===key?', sedang diisi keypad':''}"><span class="num">${rp(value)}</span>${q.focus===key && /[+\-×÷]/.test(q.ex[key]) ? `<small class="num">${fmtExpr(q.ex[key])}</small>` : ''}</button>`;
+
+function qaHTML() {
+  const q = S.qa, v = evalExpr(q.ex.amt), acc = ACC[q.acc], loan = isLoanIncome(q);
+  const kind = q.type === 'income' ? 'income' : 'expense';
+  const sugg = q.note.length >= 2 && !loan ? SUGG.filter(s => s[0].toLowerCase().includes(q.note.toLowerCase()) && CAT[s[1]].kind === kind).sort((a,b) => (b[0].toLowerCase().startsWith(q.note.toLowerCase())) - (a[0].toLowerCase().startsWith(q.note.toLowerCase())) || b[4]-a[4]).slice(0,5) : [];
+  const hl = s => { const i = s.toLowerCase().indexOf(q.note.toLowerCase()); return i < 0 ? esc(s) : esc(s.slice(0,i)) + '<mark>' + esc(s.slice(i, i+q.note.length)) + '</mark>' + esc(s.slice(i+q.note.length)); };
+  let hint = '';
+  if (q.type === 'expense' && q.cat && !q.debt) { const p = parentOf(q.cat); const sb = SUBBUDGET[q.cat], b = sb || BUDGET[p.id]; const sp = sb ? spentSub(q.cat) : spentParent(p.id); const nm = sb ? CAT[q.cat].name : p.name;
+    hint = b ? `<div class="hint">${barHTML(sp + v, b)}<span>${sp + v > b ? `<b style="color:var(--danger)">Lewat ${rp(sp+v-b)}</b>` : `Sisa budget ${esc(nm)} <b class="num">${rp(b-sp-v)}</b>`} dari ${compact(b)} · ${CYCLE.left} hari lagi</span></div>` : `<div class="hint">ⓘ ${esc(nm)} belum punya budget</div>`; }
+  const top = topCats(kind);
+  const chips = q.cat && !top.includes(q.cat) ? [q.cat, top[0], top[1]] : top;
+  const toLabel = q.to ? (isLiab(q.to) ? `Bayar tagihan ${ACC[q.to].name}` : ACC[q.to].type === 'contact' ? `Bayar hutang / pinjamkan ke ${ACC[q.to].name}` : 'Transfer antar akun') : '';
+  const metaAcc = `<button class="chip" data-act="pickacc" data-id="acc">${acc.icon} ${acc.name} ▾</button><button class="chip">📅 Hari ini, ${new Date().toTimeString().slice(0,5)} ▾</button>`;
+
+  let middle;
+  if (q.type === 'transfer') middle = `<div class="metarow" style="align-items:center"><button class="chip" data-act="pickacc" data-id="acc">Dari: ${acc.icon} ${acc.name} ▾</button><span aria-hidden="true">→</span><button class="chip" data-act="pickacc" data-id="to" aria-pressed="${!!q.to}">Ke: ${q.to ? ACC[q.to].icon + ' ' + ACC[q.to].name : 'pilih'} ▾</button></div>${toLabel ? `<div class="hint">ⓘ ${esc(toLabel)}${q.to && (isLiab(q.to)||ACC[q.to].type==='contact') ? ` · sisa hutang setelah ini <b class="num">${rp(Math.max(0,-balance(q.to) - v))}</b>` : ''}</div>` : ''}`;
+  else if (loan) {
+    const to = q.to || MAIN_ACC, sch = schedule(q), total = sch.reduce((s,x) => s + x.amt, 0), inst = evalExpr(q.ex.inst), bng = total - v;
+    middle = `<div class="metarow">${metaAcc}</div>
+      <div class="muted" style="margin-top:10px">Kategori: <b>Pinjaman</b> (otomatis)</div>
+      <div class="metarow" style="align-items:center"><span class="muted">Diteruskan ke</span><button class="chip" data-act="pickacc" data-id="to">${ACC[to].icon} ${ACC[to].name} ▾</button>${to === MAIN_ACC ? '<span class="badge gray">rekening utama</span>' : ''}</div>
+      <div class="loanbox"><div class="overline">Jadwal pembayaran</div>
+        <div class="lrow"><span>Cicilan per bayar</span>${numField(q, 'inst', inst)}</div>
+        ${q.freq === 'Sekali' ? '' : `<div class="lrow"><span>Berapa kali</span><span class="stepper"><button class="iconbtn" data-act="nminus" aria-label="Kurangi">−</button><b class="num">${q.n}×</b><button class="iconbtn" data-act="nplus" aria-label="Tambah">+</button></span></div>`}
+        <div class="chips qachips" style="margin-top:8px">${['Bulanan','Mingguan','Sekali'].map(f => `<button class="chip" aria-pressed="${q.freq===f}" data-act="freq" data-id="${f}">${f}</button>`).join('')}<button class="chip">📅 Mulai ${shortDate(q.start)} ${q.start.slice(0,4)} ▾</button></div>
+        ${inst ? `<div class="hint" style="display:block">Total bayar <b class="num">${rp(total)}</b> · bunga <b class="num">${rp(Math.max(0, bng))}</b>${v ? ` (${(bng/v*100).toLocaleString('id-ID',{maximumFractionDigits:1})}%)` : ''}<br>${sch.slice(0,3).map(x => shortDate(x.due)).join(' · ')}${sch.length > 3 ? ' · …' : ''} · <span class="link" style="padding:0">Atur manual ›</span></div>` : `<div class="hint">ⓘ Ketuk kotak Cicilan lalu isi dengan keypad</div>`}
+        ${inst && v && total < v ? '<div class="err">Total jadwal lebih kecil dari nominal pinjaman</div>' : ''}
+      </div>`;
+  } else middle = `<div class="chips qachips" style="margin-top:10px" aria-label="Kategori">${chips.map(c => `<button class="chip" aria-pressed="${q.cat===c}" data-act="cat" data-id="${c}">${chipLabel(c)}</button>`).join('')}<button class="chip" data-act="allcats">☰ Semua</button></div>
+      <div class="metarow">${metaAcc}</div>`;
+
+  let bunga = '';
+  if (showBunga(q)) { const bv = bungaVal(q), auto = bungaAuto(q);
+    bunga = `<div class="interest"><div class="top"><b class="grow">Bunga</b>${numField(q, 'int', bv)}<button class="iconbtn" style="width:36px;height:36px" data-act="int0" aria-label="Tanpa bunga">✕</button></div>
+      <div class="muted" style="margin-top:6px">${acc.interest && !q.debt ? `<button class="pill" style="margin:0" data-act="intsugg">${acc.interest.toLocaleString('id-ID')}% → ${rp(auto)}</button> · ` : ''}Total ${q.debt ? 'bayar' : 'tagihan'} <b class="num">${rp(v + bv)}</b></div></div>`; }
+
+  const canSave = v > 0 && (q.type === 'transfer' ? q.to && q.to !== q.acc : loan ? evalExpr(q.ex.inst) > 0 : q.cat);
+  const multi = showBunga(q) || loan;
+  return `<div class="scrim" data-act="closeqa"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Catat transaksi"><div class="handle"></div><div class="body">
+    <div style="display:flex;gap:8px;align-items:center"><div class="seg" role="tablist" style="flex:1;margin:0">${[['expense','Pengeluaran'],['income','Pemasukan'],['transfer','Transfer']].map(([k,l]) => `<button role="tab" aria-selected="${q.type===k}" data-act="qtype" data-id="${k}">${l}</button>`).join('')}</div><button class="iconbtn" data-act="closeqa" aria-label="Tutup">✕</button></div>
+    <button class="amount num ${q.type==='income'?'inc':''} ${multi && q.focus==='amt' ? 'on' : ''}" data-act="focus" data-id="amt" aria-live="polite" aria-label="Nominal ${fmt.format(v)} rupiah">${rp(v)}</button>
+    <div class="expr num">${q.focus === 'amt' && /[+\-×÷]/.test(q.ex.amt) ? fmtExpr(q.ex.amt) : ''}</div>
+    <label class="field"><span aria-hidden="true">✏️</span><input id="qa-note" placeholder="${loan ? 'Catatan… (mis. pinjam modal)' : 'Catatan… (mis. jajan alfa)'}" value="${esc(q.note)}" autocomplete="off" aria-label="Catatan"></label>
+    ${sugg.length ? `<div class="sugg" role="listbox" aria-label="Saran">${sugg.map(s => `<div class="s" role="option"><button style="display:flex;gap:10px;align-items:center;flex:1;text-align:left;min-height:40px" data-act="sugg" data-id="${esc(s[0])}"><span class="ico" style="width:32px;height:32px;font-size:15px;background:${CAT[s[1]].color}22">${CAT[s[1]].icon}</span><span class="grow"><div class="t1" style="font-size:14px">${hl(s[0])}</div><div class="t2">${esc(catPath(s[1]))} · ${ACC[s[2]].name}</div></span></button><button class="pill num" data-act="suggamt" data-id="${esc(s[0])}" aria-label="Pakai ${s[0]} ${fmt.format(s[3])} rupiah">${rp(s[3])}</button></div>`).join('')}</div>` : ''}
+    ${middle}${bunga}${hint}
+  </div><div class="foot">
+    ${multi ? `<div class="kplabel">Keypad mengisi: <b>${FIELD_NAME[q.focus]}</b></div>` : ''}
+    <div class="keypad" role="group" aria-label="Keypad ${FIELD_NAME[q.focus]}">${['1','2','3','÷','4','5','6','×','7','8','9','−','000','0','⌫','+'].map(k => `<button class="${'÷×−+'.includes(k)?'op':''}" data-act="key" data-id="${k}" aria-label="${({'⌫':'hapus','÷':'bagi','×':'kali','−':'kurang','+':'tambah','000':'nol nol nol'})[k]||k}">${k}</button>`).join('')}</div>
+    <div class="err" role="alert">${esc(q.err)}</div>
+    <div class="actions"><button class="btn sec" data-act="save" data-id="again">Simpan & lagi</button><button class="btn pri" data-act="save" ${canSave?'':'aria-disabled="true"'}>Simpan</button></div>
+  </div></div>`;
+}
+function pickerHTML() {
+  const p = S.sub, q = S.qa;
+  if (p.kind === 'cats') return `<div class="scrim" data-act="closesub" style="z-index:24"></div><div class="sheet" style="z-index:25;max-height:80%" role="dialog" aria-label="Pilih kategori"><div class="handle"></div><div class="body"><div class="hdr"><h1 style="font-size:17px">Semua kategori</h1><button class="iconbtn" data-act="closesub" aria-label="Tutup">✕</button></div>
+    <label class="field" style="margin-top:0"><span>🔍</span><input placeholder="Cari kategori"></label>
+    ${CATS[q.type === 'income' ? 'income' : 'expense'].filter(c => !c.system).map(c => `<div style="margin-top:12px"><div style="display:flex;gap:8px;align-items:center"><span class="ico" style="width:32px;height:32px;font-size:16px;background:${c.color}22">${c.icon}</span><b class="grow">${c.name}</b><button class="link" data-act="pickcat" data-id="${c.id}">Tanpa sub</button></div><div class="chips" style="flex-wrap:wrap;margin:6px 0 0 40px">${c.subs.map(([sid,sn]) => `<button class="chip" data-act="pickcat" data-id="${sid}">${sn}</button>`).join('')}</div></div>`).join('')}</div></div>`;
+  const own = a => ['cash','bank','ewallet','personal','savings','investment'].includes(ACC[a].type);
+  const ids = Object.keys(ACC).filter(a => {
+    const t = ACC[a].type;
+    if (p.field === 'to') return isLoanIncome(q) ? own(a) : a !== q.acc && t !== 'loan';
+    if (q.type === 'expense') return t !== 'contact' && t !== 'loan';
+    if (q.type === 'income') return t !== 'contact' && t !== 'paylater';
+    return t !== 'loan';
+  });
+  const sub = a => ({paylater:'Paylater · kewajiban', contact:'Kontak · hutang/piutang', loan:'Hutang · pilih untuk pinjaman baru'})[ACC[a].type] || 'Saldo';
+  return `<div class="scrim" data-act="closesub" style="z-index:24"></div><div class="sheet" style="z-index:25;max-height:80%" role="dialog" aria-label="Pilih akun"><div class="handle"></div><div class="body"><div class="hdr"><h1 style="font-size:17px">${p.field==='to'?(isLoanIncome(q)?'Diteruskan ke':'Ke akun / kontak'):'Pilih akun'}</h1><button class="iconbtn" data-act="closesub" aria-label="Tutup">✕</button></div>
+    ${ids.map(a => `<button class="row" style="width:100%;text-align:left" data-act="pickaccv" data-id="${a}"><div class="ico" style="background:var(--surface-2)">${ACC[a].icon}</div><div class="grow"><div class="t1">${ACC[a].name}${a===MAIN_ACC?' <span class="badge gray">utama</span>':''}</div><div class="t2">${sub(a)}</div></div><span class="amt num">${M(rp(balance(a)))}</span></button>`).join('')}</div></div>`;
+}
+const applyBal = (t, s) => { if (t.type === 'expense') ACC[t.acc].bal -= s*t.amt; else if (t.type === 'income') ACC[t.acc].bal += s*t.amt; else { ACC[t.acc].bal -= s*t.amt; ACC[t.to].bal += s*t.amt; } };
+function saveQA(again) {
+  const q = S.qa, v = evalExpr(q.ex.amt), loan = isLoanIncome(q);
+  const fail = m => { q.err = m; renderOverlay(); };
+  if (!v) return fail('Isi nominal dulu ya');
+  if (q.type === 'transfer' && !q.to) return fail('Pilih akun tujuan');
+  if (!loan && q.type !== 'transfer' && !q.cat) return fail('Pilih kategori');
+  if (loan) { const sch = schedule(q), total = sch.reduce((s,x) => s + x.amt, 0); if (!evalExpr(q.ex.inst)) { q.focus = 'inst'; return fail('Isi nominal cicilan'); } if (total < v) return fail('Total jadwal lebih kecil dari pinjaman'); }
+  const now = new Date(), d = `${CYCLE.today}T${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  const made = [], undos = []; let msg = 'Tersimpan';
+  const push = t => { TX.push(t); made.push(t); applyBal(t, 1); };
+  const note = q.note.trim();
+  if (loan) {   // BR-17
+    const to = q.to || MAIN_ACC, sch = schedule(q), total = sch.reduce((s,x) => s + x.amt, 0);
+    const inc = {id:NEXT++, type:'income', d, acc:q.acc, cat:'pjm', amt:v, note, by:ME}; push(inc);
+    push({id:NEXT++, type:'transfer', d, acc:q.acc, to, amt:v, note, linked:inc.id, role:'disbursement', by:ME});
+    const debt = {id:'d'+inc.id, name:ACC[q.acc].name, kind:'installment', icon:ACC[q.acc].icon, acc:q.acc, cat:'fj', inst:sch[0].amt, n:1, of:sch.length, remaining:total, principal:total, pokok:v, bungaPart:Math.round((total - v) / sch.length), due:dayLabel(sch[0].due)};
+    DEBTS.push(debt); undos.push(() => DEBTS.splice(DEBTS.indexOf(debt), 1));
+    msg = `Pinjaman tersimpan · ${sch.length} jadwal dibuat`;
+  } else {
+    const t = {id:NEXT++, type:q.type, d, acc:q.acc, amt:v, note, by:ME, debt:q.debt}; if (q.type === 'transfer') t.to = q.to; else t.cat = q.cat; push(t);
+    const bv = showBunga(q) ? bungaVal(q) : 0;
+    if (bv > 0) { push({id:NEXT++, type:'expense', d, acc:q.acc, cat:'bng', amt:bv, note, linked:t.id, debt:q.debt, by:ME}); msg = 'Tersimpan (+ Bunga)'; }
+    if (q.debt) { const dd = DEBTS.find(x => x.id === q.debt); if (dd.kind === 'installment') { const paid = v + bv; dd.remaining -= paid; dd.n++; undos.push(() => { dd.remaining += paid; dd.n--; }); } }
+  }
+  if (again) openQA({type:q.type, acc:loan ? MAIN_ACC : q.acc}); else { S.qa = null; renderOverlay(); }
+  render(); toast(msg, () => { made.forEach(t => { t.deleted = true; applyBal(t, -1); }); undos.forEach(f => f()); render(); });
+}
+function toast(msg, undo) {
+  const root = document.getElementById('toast-root'); root.innerHTML = `<div class="toast" role="status"><span>✓ ${esc(msg)}</span>${undo?'<button id="undo">Batalkan</button>':''}</div>`;
+  if (undo) document.getElementById('undo').onclick = () => { undo(); root.innerHTML = ''; };
+  clearTimeout(toast.t); toast.t = setTimeout(() => root.innerHTML = '', 5000);
+}
+
+/* ===================== Render & event ===================== */
+const NAVMAP = {home:'home',tx:'tx',budget:'budget',editbudget:'budget',reports:'reports',report:'reports'};
+function render() {
+  const el = document.getElementById('screen'); el.innerHTML = screens[S.screen]();
+  document.getElementById('phone').classList.toggle('priv', S.priv);
+  document.querySelectorAll('.navbtn').forEach(b => NAVMAP[S.screen] === b.dataset.nav ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+}
+function renderOverlay() {
+  const o = document.getElementById('overlay'); let h = '';
+  if (S.drawer) h += `<div class="scrim" data-act="closedrawer"></div><nav class="drawer" aria-label="Menu"><div style="font-weight:800;font-size:18px;margin:0 8px 12px">Keluarga Capung</div>
+    ${[['🏦','Akun','accounts'],['🧾','Hutang & Piutang','debt'],['🏷️','Kategori & Kelompok','categories'],['🔁','Transaksi berulang',null],['⇅','Import / Export','io'],['👥','Anggota (Jody, Rika)',null],['⚙️','Pengaturan','settings'],['🗑','Sampah',null]].map(([i,l,s]) => `<button class="mi" ${s?`data-nav="${s}"`:''}><span>${i}</span>${l}</button>`).join('')}
+    <hr style="border:0;border-top:1px solid var(--border);margin:12px 0"><button class="mi" data-act="theme"><span>🌓</span>Tema ${document.documentElement.dataset.theme==='dark'?'terang':'gelap'}</button></nav>`;
+  if (S.qa) h += qaHTML();
+  if (S.sub) h += pickerHTML();
+  o.innerHTML = h;
+  const note = document.getElementById('qa-note');
+  if (note) { note.oninput = e => { S.qa.note = e.target.value; const pos = e.target.selectionStart; renderOverlay(); const n = document.getElementById('qa-note'); n.focus(); n.setSelectionRange(pos, pos); }; }
+}
+document.addEventListener('click', e => {
+  const n = e.target.closest('[data-nav]'); const a = e.target.closest('[data-act]');
+  if (n && !a) { S.screen = n.dataset.nav; S.drawer = false; renderOverlay(); render(); document.getElementById('screen').scrollTop = 0; return; }
+  if (!a) return; const id = a.dataset.id, q = S.qa;
+  switch (a.dataset.act) {
+    case 'drawer': S.drawer = true; renderOverlay(); break;
+    case 'closedrawer': S.drawer = false; renderOverlay(); break;
+    case 'theme': document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; renderOverlay(); break;
+    case 'priv': S.priv = !S.priv; render(); break;
+    case 'txview': S.txView = id; render(); break;
+    case 'bview': S.budgetView = id; render(); break;
+    case 'expand': S.expanded[id] = !S.expanded[id]; render(); break;
+    case 'editbudget': S.screen = 'editbudget'; render(); break;
+    case 'report': S.report = id; S.screen = 'report'; render(); document.getElementById('screen').scrollTop = 0; break;
+    case 'debt': S.debt = id; S.screen = 'debtdetail'; render(); document.getElementById('screen').scrollTop = 0; break;
+    case 'pay': { const d = DEBTS.find(x => x.id === id); if (d.kind === 'installment') openQA({type:'expense', cat:d.cat, note:d.name, ex:{amt:String(d.inst - (d.bungaPart || 0)), int:String(d.bungaPart || 0)}, intTouched:true, debt:d.id, acc:MAIN_ACC}); else openQA({type:'transfer', to:d.acc, ex:{amt:String(d.bill || 200000)}, acc:MAIN_ACC, debt:d.id, note: d.kind==='personal' ? 'Bayar ' + d.name.toLowerCase() : ''}); break; }
+    case 'newloan': openQA({type:'income', acc:'gpp'}); break;
+    case 'closeqa': S.qa = null; S.sub = null; renderOverlay(); break;
+    case 'qtype': q.type = id; q.cat = null; q.err = ''; q.focus = 'amt'; q.debt = null; if ((id !== 'income' && ACC[q.acc].type === 'loan') || (id === 'income' && ACC[q.acc].type === 'paylater')) q.acc = MAIN_ACC; renderOverlay(); break;
+    case 'focus': q.focus = id; renderOverlay(); break;
+    case 'int0': q.ex.int = '0'; q.intTouched = true; renderOverlay(); break;
+    case 'intsugg': q.ex.int = String(bungaAuto(q)); q.intTouched = true; renderOverlay(); break;
+    case 'nminus': q.n = Math.max(1, q.n - 1); renderOverlay(); break;
+    case 'nplus': q.n = Math.min(360, q.n + 1); renderOverlay(); break;
+    case 'freq': q.freq = id; renderOverlay(); break;
+    case 'key': { const ops = '+−×÷', f = q.focus; if (f === 'int' && !q.intTouched) { q.ex.int = ''; q.intTouched = true; } let ex = q.ex[f]; const op = {'−':'-'}[id] || id;
+      if (id === '⌫') ex = ex.slice(0, -1);
+      else if (ops.includes(id)) { if (!ex) break; ex = /[+\-×÷]$/.test(ex) ? ex.slice(0,-1) + op : ex + op; }
+      else { const cur = ex.split(/[+\-×÷]/).pop(); if ((cur + id).replace(/^0+/, '').length > 12) break; ex = (cur === '0' ? ex.slice(0,-1) : ex) + (id === '000' && !cur ? '' : id); }
+      q.ex[f] = ex; q.err = ''; renderOverlay(); break; }
+    case 'sugg': case 'suggamt': { const s = SUGG.find(x => x[0] === id); q.note = s[0]; q.cat = s[1]; q.acc = s[2]; q.intTouched = false; q.focus = 'amt'; if (a.dataset.act === 'suggamt') q.ex.amt = String(s[3]); q.err = ''; renderOverlay(); break; }
+    case 'cat': q.cat = id; q.err = ''; renderOverlay(); break;
+    case 'allcats': S.sub = {kind:'cats'}; renderOverlay(); break;
+    case 'pickcat': q.cat = id; S.sub = null; renderOverlay(); break;
+    case 'pickacc': S.sub = {kind:'acc', field:id}; renderOverlay(); break;
+    case 'pickaccv': if (S.sub.field === 'to') q.to = id; else { q.acc = id; q.intTouched = false; q.focus = 'amt'; } S.sub = null; renderOverlay(); break;
+    case 'closesub': S.sub = null; renderOverlay(); break;
+    case 'save': saveQA(id === 'again'); break;
+  }
+});
+document.getElementById('fab').addEventListener('click', () => openQA());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.qa || S.drawer)) { S.qa = null; S.sub = null; S.drawer = false; renderOverlay(); } });
+
+// panel catatan (desktop)
+const JUMPS = [['home','Beranda','Sisa per hari, tagihan, budget perlu perhatian'],['tx','Transaksi','Daftar per hari + kalender'],['budget','Budget','Per kategori & subkategori, tanpa budget, kewajiban tetap'],['editbudget','Atur budget','Input inline + saran rata-rata'],['debt','Hutang & Piutang','Paylater, cicilan, pribadi'],['reports','Laporan','Galeri R1–R15'],['accounts','Akun','Saldo per grup'],['categories','Kategori & Kelompok','Pohon + Kelompok laporan'],['io','Import / Export','Format sheet Data'],['settings','Pengaturan','Siklus & mode paylater']];
+document.getElementById('jumps').innerHTML = JUMPS.map(([s,t,d]) => `<button class="jump" data-nav="${s}">${t}<small>${d}</small></button>`).join('') + `<button class="jump" onclick="openQA()">＋ Quick Add<small>Keypad, saran catatan, 3 kategori + Semua</small></button><button class="jump" onclick="openQA({acc:'spl'})">＋ Belanja paylater<small>Field Bunga diisi lewat keypad</small></button><button class="jump" onclick="openQA({type:'income',acc:'gpp'})">＋ Pinjaman baru<small>Pemasukan akun Hutang + jadwal</small></button><button class="jump" onclick="S.report='r2';S.screen='report';render()">R2 Tren Bulanan<small>Angka asli Excel 2026</small></button><button class="jump" onclick="S.report='r6';S.screen='report';render()">R6 Paylater<small>Diperbaiki (Excel #VALUE!)</small></button>`;
+render();
+</script>
+</body>
+</html>

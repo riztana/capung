@@ -1,0 +1,32 @@
+# Data keuangan pribadi — JANGAN di-commit
+fixtures/private/
+*.xlsx
+!docs/**/*.xlsx
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Supabase lokal
+supabase/.branches/
+supabase/.temp/
+
+# Test artefak
+playwright-report/
+test-results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

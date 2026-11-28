@@ -1,0 +1,1434 @@
+{
+  "_info": "Dibangkitkan otomatis dari Tracker_Pengeluaran.xlsx (sheet Kategori, Pengaturan, Data). Dipakai sebagai seed default & fixture test pemetaan laporan.",
+  "settings": {
+    "cycleStartDay": 25,
+    "ownAccountsIgnoredInExcel": [
+      "Dompet",
+      "Jody",
+      "Rika",
+      "Saham",
+      "Tabungan"
+    ],
+    "fintechAccounts": [
+      "Jenius flexi cash",
+      "Shopee paylater"
+    ],
+    "fintechReportLabel": "Fintech Jody",
+    "otherTransferReportLabel": "Utang Personal",
+    "interestCategoryName": "Bunga"
+  },
+  "kelompok": [
+    {
+      "name": "HUTANG",
+      "sortOrder": 1,
+      "kategori": [
+        "KPR BCA",
+        "KPR sampurna",
+        "Fintech Jody",
+        "Fintech Rika",
+        "Utang Personal"
+      ]
+    },
+    {
+      "name": "RUMAH",
+      "sortOrder": 2,
+      "kategori": [
+        "Dapur",
+        "Groceries",
+        "Aqua",
+        "Gas",
+        "Beras",
+        "ART",
+        "IPL",
+        "Maintenance Rumah",
+        "Cuci ac",
+        "Laundry"
+      ]
+    },
+    {
+      "name": "BAPAK",
+      "sortOrder": 3,
+      "kategori": [
+        "Listrik bapak",
+        "BPJS",
+        "PAM",
+        "Gas bapak",
+        "Beras bapak",
+        "Internet bapak",
+        "Kebutuhan rumah bapak",
+        "Grocery bapak",
+        "Syifa",
+        "PBB Bapak",
+        "Obat bapak"
+      ]
+    },
+    {
+      "name": "TRANSPORT",
+      "sortOrder": 4,
+      "kategori": [
+        "Bensin",
+        "Kendaraan Umum",
+        "Parkir",
+        "Makan/jajan"
+      ]
+    },
+    {
+      "name": "ANAK-ANAK",
+      "sortOrder": 5,
+      "kategori": [
+        "SPP Azzam",
+        "SPP Aqmar",
+        "SPP Aiman",
+        "Jemputan",
+        "Catering",
+        "Kebutuhan sekolah",
+        "Buku"
+      ]
+    },
+    {
+      "name": "BILLS & UTILITIES",
+      "sortOrder": 6,
+      "kategori": [
+        "Listrik",
+        "Internet",
+        "Pulsa & paket data",
+        "Streaming",
+        "Application bills",
+        "PBB"
+      ]
+    },
+    {
+      "name": "KENDARAAN",
+      "sortOrder": 7,
+      "kategori": [
+        "Service kendaraan",
+        "Cuci steam",
+        "Pajak kendaraan"
+      ]
+    },
+    {
+      "name": "PERAWATAN DIRI",
+      "sortOrder": 8,
+      "kategori": [
+        "Berobat",
+        "Alat kesehatan",
+        "Olahraga",
+        "Cukur rambut",
+        "Parfum"
+      ]
+    },
+    {
+      "name": "HIBURAN",
+      "sortOrder": 9,
+      "kategori": [
+        "Jajan makanan",
+        "Nonton",
+        "Weekend"
+      ]
+    },
+    {
+      "name": "SHOPPING",
+      "sortOrder": 10,
+      "kategori": [
+        "Fashion",
+        "Gadget",
+        "Mainan",
+        "Buku",
+        "Perhiasan",
+        "Makeup",
+        "Utensil",
+        "Mainan anak2",
+        "Makanan/Minuman"
+      ]
+    },
+    {
+      "name": "SOSIAL",
+      "sortOrder": 11,
+      "kategori": [
+        "Sedekah",
+        "Arisan & koperasi",
+        "Kondangan",
+        "Uang duka & sakit",
+        "Kado"
+      ]
+    },
+    {
+      "name": "MERTUA",
+      "sortOrder": 12,
+      "kategori": [
+        "Bulanan",
+        "Medicine"
+      ]
+    },
+    {
+      "name": "INVESTASI",
+      "sortOrder": 13,
+      "kategori": [
+        "Saham",
+        "Reksadana",
+        "Biaya admin"
+      ]
+    },
+    {
+      "name": "LEBARAN",
+      "sortOrder": 14,
+      "kategori": [
+        "Kurban",
+        "Zakat",
+        "Anak2",
+        "Rika",
+        "Jody",
+        "Bapak & Syifa",
+        "Makanan",
+        "Ampao thr",
+        "Transportasi",
+        "Jalan2",
+        "Sembako"
+      ]
+    },
+    {
+      "name": "TRAVEL",
+      "sortOrder": 15,
+      "kategori": [
+        "Transport",
+        "Akomodasi",
+        "Makan & Jajan"
+      ]
+    },
+    {
+      "name": "Loan",
+      "sortOrder": 16,
+      "kategori": [
+        "Shopee paylater",
+        "Jenius flexi cash"
+      ]
+    },
+    {
+      "name": "Personal Loan",
+      "sortOrder": 17,
+      "kategori": [
+        "Syifa",
+        "Om Gimin",
+        "Mba lany"
+      ]
+    },
+    {
+      "name": "Pemakaian Paylater",
+      "sortOrder": 18,
+      "kategori": [
+        "Shopee paylater",
+        "Jenius flexi cash",
+        "Bunga"
+      ]
+    },
+    {
+      "name": "LAINNYA",
+      "sortOrder": 19,
+      "kategori": [
+        "Belum dipetakan"
+      ]
+    }
+  ],
+  "manualMappings": [
+    {
+      "mmCategory": "Hiburan",
+      "mmSubcategory": null,
+      "kategori": "Jajan makanan"
+    }
+  ],
+  "mmExpenseAndTransferMapping": [
+    {
+      "type": "Expense",
+      "mmCategory": "Anak-anak",
+      "mmSubcategory": "Kebutuhan sekolah",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Kebutuhan sekolah",
+      "kelompok": "ANAK-ANAK",
+      "via": "subcategory",
+      "rows": 59,
+      "totalIdr": 9172000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Anak-anak",
+      "mmSubcategory": "Jemputan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Jemputan",
+      "kelompok": "ANAK-ANAK",
+      "via": "subcategory",
+      "rows": 40,
+      "totalIdr": 25800000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Anak-anak",
+      "mmSubcategory": "SPP Azzam",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "SPP Azzam",
+      "kelompok": "ANAK-ANAK",
+      "via": "subcategory",
+      "rows": 27,
+      "totalIdr": 17696000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Anak-anak",
+      "mmSubcategory": "SPP Aqmar",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "SPP Aqmar",
+      "kelompok": "ANAK-ANAK",
+      "via": "subcategory",
+      "rows": 20,
+      "totalIdr": 13153000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Anak-anak",
+      "mmSubcategory": "SPP Aiman",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "SPP Aiman",
+      "kelompok": "ANAK-ANAK",
+      "via": "subcategory",
+      "rows": 4,
+      "totalIdr": 2200000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Shopping",
+      "mmSubcategory": "Buku",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Buku",
+      "kelompok": "ANAK-ANAK",
+      "via": "subcategory",
+      "rows": 2,
+      "totalIdr": 166000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Anak-anak",
+      "mmSubcategory": "Buku",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Buku",
+      "kelompok": "ANAK-ANAK",
+      "via": "subcategory",
+      "rows": 1,
+      "totalIdr": 10000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "Kebutuhan rumah bapak",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Kebutuhan rumah bapak",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 253,
+      "totalIdr": 33166000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "Grocery bapak",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Grocery bapak",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 110,
+      "totalIdr": 10842500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "Syifa",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Syifa",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 43,
+      "totalIdr": 3383000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "Internet bapak",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Internet bapak",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 24,
+      "totalIdr": 4758000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "BPJS",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "BPJS",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 23,
+      "totalIdr": 6996500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "Listrik bapak",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Listrik bapak",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 23,
+      "totalIdr": 12431000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "PAM",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "PAM",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 21,
+      "totalIdr": 3475000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "Beras bapak",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Beras bapak",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 20,
+      "totalIdr": 1595500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "Obat bapak",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Obat bapak",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 16,
+      "totalIdr": 2138000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "Gas bapak",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Gas bapak",
+      "kelompok": "BAPAK",
+      "via": "subcategory",
+      "rows": 16,
+      "totalIdr": 1045000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bills & Utilities",
+      "mmSubcategory": "Listrik",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Listrik",
+      "kelompok": "BILLS & UTILITIES",
+      "via": "subcategory",
+      "rows": 72,
+      "totalIdr": 25178399
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bills & Utilities",
+      "mmSubcategory": "Pulsa & paket data",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Pulsa & paket data",
+      "kelompok": "BILLS & UTILITIES",
+      "via": "subcategory",
+      "rows": 54,
+      "totalIdr": 2089500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bills & Utilities",
+      "mmSubcategory": "Streaming",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Streaming",
+      "kelompok": "BILLS & UTILITIES",
+      "via": "subcategory",
+      "rows": 25,
+      "totalIdr": 1472000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bills & Utilities",
+      "mmSubcategory": "Internet",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Internet",
+      "kelompok": "BILLS & UTILITIES",
+      "via": "subcategory",
+      "rows": 25,
+      "totalIdr": 6436500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bills & Utilities",
+      "mmSubcategory": "Application bills",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Application bills",
+      "kelompok": "BILLS & UTILITIES",
+      "via": "subcategory",
+      "rows": 13,
+      "totalIdr": 3447000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bapak",
+      "mmSubcategory": "PBB",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "PBB",
+      "kelompok": "BILLS & UTILITIES",
+      "via": "subcategory",
+      "rows": 3,
+      "totalIdr": 1055000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bills & Utilities",
+      "mmSubcategory": "PBB",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "PBB",
+      "kelompok": "BILLS & UTILITIES",
+      "via": "subcategory",
+      "rows": 1,
+      "totalIdr": 360000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hiburan",
+      "mmSubcategory": "Jajan makanan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Jajan makanan",
+      "kelompok": "HIBURAN",
+      "via": "subcategory",
+      "rows": 1587,
+      "totalIdr": 71305363
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hiburan",
+      "mmSubcategory": "Weekend",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Weekend",
+      "kelompok": "HIBURAN",
+      "via": "subcategory",
+      "rows": 128,
+      "totalIdr": 19331557
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hiburan",
+      "mmSubcategory": "Nonton",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Nonton",
+      "kelompok": "HIBURAN",
+      "via": "subcategory",
+      "rows": 17,
+      "totalIdr": 1718000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hiburan",
+      "mmSubcategory": null,
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Jajan makanan",
+      "kelompok": "HIBURAN",
+      "via": "manual",
+      "rows": 3,
+      "totalIdr": 85000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hutang",
+      "mmSubcategory": "Fintech Jody",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Fintech Jody",
+      "kelompok": "HUTANG",
+      "via": "subcategory",
+      "rows": 53,
+      "totalIdr": 56454000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hutang",
+      "mmSubcategory": "Fintech Rika",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Fintech Rika",
+      "kelompok": "HUTANG",
+      "via": "subcategory",
+      "rows": 53,
+      "totalIdr": 26950000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hutang",
+      "mmSubcategory": "KPR",
+      "transferTo": null,
+      "matchedNote": "KPR sampurna",
+      "kategori": "KPR sampurna",
+      "kelompok": "HUTANG",
+      "via": "note",
+      "rows": 23,
+      "totalIdr": 77820000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hutang",
+      "mmSubcategory": "KPR",
+      "transferTo": null,
+      "matchedNote": "KPR BCA",
+      "kategori": "KPR BCA",
+      "kelompok": "HUTANG",
+      "via": "note",
+      "rows": 23,
+      "totalIdr": 115100000
+    },
+    {
+      "type": "Transfer-Out",
+      "mmCategory": null,
+      "mmSubcategory": null,
+      "transferTo": "Shopee paylater",
+      "matchedNote": null,
+      "kategori": "Fintech Jody",
+      "kelompok": "HUTANG",
+      "via": "transfer-rule",
+      "rows": 22,
+      "totalIdr": 155260583
+    },
+    {
+      "type": "Transfer-Out",
+      "mmCategory": null,
+      "mmSubcategory": null,
+      "transferTo": "Jenius flexi cash",
+      "matchedNote": null,
+      "kategori": "Fintech Jody",
+      "kelompok": "HUTANG",
+      "via": "transfer-rule",
+      "rows": 7,
+      "totalIdr": 7384000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Hutang",
+      "mmSubcategory": "Utang personal",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Utang Personal",
+      "kelompok": "HUTANG",
+      "via": "subcategory",
+      "rows": 6,
+      "totalIdr": 4500000
+    },
+    {
+      "type": "Transfer-Out",
+      "mmCategory": null,
+      "mmSubcategory": null,
+      "transferTo": "Ongky",
+      "matchedNote": null,
+      "kategori": "Utang Personal",
+      "kelompok": "HUTANG",
+      "via": "transfer-rule",
+      "rows": 4,
+      "totalIdr": 1300000
+    },
+    {
+      "type": "Transfer-Out",
+      "mmCategory": null,
+      "mmSubcategory": null,
+      "transferTo": "Syifa",
+      "matchedNote": null,
+      "kategori": "Utang Personal",
+      "kelompok": "HUTANG",
+      "via": "transfer-rule",
+      "rows": 3,
+      "totalIdr": 2000000
+    },
+    {
+      "type": "Transfer-Out",
+      "mmCategory": null,
+      "mmSubcategory": null,
+      "transferTo": "Om Gimin",
+      "matchedNote": null,
+      "kategori": "Utang Personal",
+      "kelompok": "HUTANG",
+      "via": "transfer-rule",
+      "rows": 1,
+      "totalIdr": 2500000
+    },
+    {
+      "type": "Transfer-Out",
+      "mmCategory": null,
+      "mmSubcategory": null,
+      "transferTo": "Mba Lany",
+      "matchedNote": null,
+      "kategori": "Utang Personal",
+      "kelompok": "HUTANG",
+      "via": "transfer-rule",
+      "rows": 1,
+      "totalIdr": 8000000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Investasi",
+      "mmSubcategory": "Biaya admin",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Biaya admin",
+      "kelompok": "INVESTASI",
+      "via": "subcategory",
+      "rows": 7,
+      "totalIdr": 1216
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Investasi",
+      "mmSubcategory": "Saham",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Saham",
+      "kelompok": "INVESTASI",
+      "via": "subcategory",
+      "rows": 4,
+      "totalIdr": 443800
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Kendaraan",
+      "mmSubcategory": "Service kendaraan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Service kendaraan",
+      "kelompok": "KENDARAAN",
+      "via": "subcategory",
+      "rows": 25,
+      "totalIdr": 5960500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Kendaraan",
+      "mmSubcategory": "Cuci steam",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Cuci steam",
+      "kelompok": "KENDARAAN",
+      "via": "subcategory",
+      "rows": 4,
+      "totalIdr": 60000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Kendaraan",
+      "mmSubcategory": "Pajak kendaraan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Pajak kendaraan",
+      "kelompok": "KENDARAAN",
+      "via": "subcategory",
+      "rows": 1,
+      "totalIdr": 350000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Others",
+      "mmSubcategory": null,
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Belum dipetakan",
+      "kelompok": "LAINNYA",
+      "via": "unmapped",
+      "rows": 2,
+      "totalIdr": 34000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Jalan2",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Jalan2",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 26,
+      "totalIdr": 5636000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Makanan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Makanan",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 22,
+      "totalIdr": 3974000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Anak2",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Anak2",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 16,
+      "totalIdr": 4244000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Transportasi",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Transportasi",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 12,
+      "totalIdr": 3760000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Bapak & Syifa",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Bapak & Syifa",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 8,
+      "totalIdr": 3165000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Rika",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Rika",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 4,
+      "totalIdr": 1310000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Ampao thr",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Ampao thr",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 3,
+      "totalIdr": 3600000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Sembako",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Sembako",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 3,
+      "totalIdr": 331000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Jody",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Jody",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 3,
+      "totalIdr": 740000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Kurban",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Kurban",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 2,
+      "totalIdr": 2850000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Lebaran",
+      "mmSubcategory": "Zakat",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Zakat",
+      "kelompok": "LEBARAN",
+      "via": "subcategory",
+      "rows": 2,
+      "totalIdr": 735000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Mertua",
+      "mmSubcategory": "Medicine",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Medicine",
+      "kelompok": "MERTUA",
+      "via": "subcategory",
+      "rows": 51,
+      "totalIdr": 38328500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Mertua",
+      "mmSubcategory": "Bulanan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Bulanan",
+      "kelompok": "MERTUA",
+      "via": "subcategory",
+      "rows": 28,
+      "totalIdr": 36171000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Bunga",
+      "mmSubcategory": null,
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Bunga",
+      "kelompok": "Pemakaian Paylater",
+      "via": "category",
+      "rows": 559,
+      "totalIdr": 13341335
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Perawatan diri",
+      "mmSubcategory": "Berobat",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Berobat",
+      "kelompok": "PERAWATAN DIRI",
+      "via": "subcategory",
+      "rows": 56,
+      "totalIdr": 7217500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Perawatan diri",
+      "mmSubcategory": "Alat kesehatan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Alat kesehatan",
+      "kelompok": "PERAWATAN DIRI",
+      "via": "subcategory",
+      "rows": 40,
+      "totalIdr": 2662000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Perawatan diri",
+      "mmSubcategory": "Parfum",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Parfum",
+      "kelompok": "PERAWATAN DIRI",
+      "via": "subcategory",
+      "rows": 23,
+      "totalIdr": 3343000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Perawatan diri",
+      "mmSubcategory": "Cukur rambut",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Cukur rambut",
+      "kelompok": "PERAWATAN DIRI",
+      "via": "subcategory",
+      "rows": 11,
+      "totalIdr": 625000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Perawatan diri",
+      "mmSubcategory": "Olahraga",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Olahraga",
+      "kelompok": "PERAWATAN DIRI",
+      "via": "subcategory",
+      "rows": 1,
+      "totalIdr": 290000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Kebutuhan Rumah",
+      "mmSubcategory": "Groceries",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Groceries",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 310,
+      "totalIdr": 37765700
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Kebutuhan Rumah",
+      "mmSubcategory": "Dapur",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Dapur",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 240,
+      "totalIdr": 44528860
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Kebutuhan Rumah",
+      "mmSubcategory": "Aqua",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Aqua",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 88,
+      "totalIdr": 3562000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Kebutuhan Rumah",
+      "mmSubcategory": "Beras",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Beras",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 55,
+      "totalIdr": 5694000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Rumah",
+      "mmSubcategory": "Maintenance rumah",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Maintenance Rumah",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 45,
+      "totalIdr": 17715500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Rumah",
+      "mmSubcategory": "ART",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "ART",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 23,
+      "totalIdr": 14700000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Kebutuhan Rumah",
+      "mmSubcategory": "Gas",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Gas",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 16,
+      "totalIdr": 2926000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Rumah",
+      "mmSubcategory": "IPL",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "IPL",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 13,
+      "totalIdr": 4100000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Rumah",
+      "mmSubcategory": "Cuci ac",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Cuci ac",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 7,
+      "totalIdr": 765000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Rumah",
+      "mmSubcategory": "Laundry",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Laundry",
+      "kelompok": "RUMAH",
+      "via": "subcategory",
+      "rows": 5,
+      "totalIdr": 245000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Shopping",
+      "mmSubcategory": "Fashion",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Fashion",
+      "kelompok": "SHOPPING",
+      "via": "subcategory",
+      "rows": 58,
+      "totalIdr": 9429000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Shopping",
+      "mmSubcategory": "Gadget",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Gadget",
+      "kelompok": "SHOPPING",
+      "via": "subcategory",
+      "rows": 32,
+      "totalIdr": 8401550
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Shopping",
+      "mmSubcategory": "Makeup",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Makeup",
+      "kelompok": "SHOPPING",
+      "via": "subcategory",
+      "rows": 23,
+      "totalIdr": 2347000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Shopping",
+      "mmSubcategory": "Utensil",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Utensil",
+      "kelompok": "SHOPPING",
+      "via": "subcategory",
+      "rows": 21,
+      "totalIdr": 1637500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Shopping",
+      "mmSubcategory": "Mainan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Mainan",
+      "kelompok": "SHOPPING",
+      "via": "subcategory",
+      "rows": 16,
+      "totalIdr": 1880000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Shopping",
+      "mmSubcategory": "Makanan/Minuman",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Makanan/Minuman",
+      "kelompok": "SHOPPING",
+      "via": "subcategory",
+      "rows": 9,
+      "totalIdr": 295000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Shopping",
+      "mmSubcategory": "Mainan anak2",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Mainan anak2",
+      "kelompok": "SHOPPING",
+      "via": "subcategory",
+      "rows": 1,
+      "totalIdr": 75000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Sosial",
+      "mmSubcategory": "Sedekah",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Sedekah",
+      "kelompok": "SOSIAL",
+      "via": "subcategory",
+      "rows": 35,
+      "totalIdr": 3513500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Sosial",
+      "mmSubcategory": "Arisan & koperasi",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Arisan & koperasi",
+      "kelompok": "SOSIAL",
+      "via": "subcategory",
+      "rows": 24,
+      "totalIdr": 8700000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Sosial",
+      "mmSubcategory": "Kado",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Kado",
+      "kelompok": "SOSIAL",
+      "via": "subcategory",
+      "rows": 22,
+      "totalIdr": 2398500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Sosial",
+      "mmSubcategory": "Uang duka & sakit",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Uang duka & sakit",
+      "kelompok": "SOSIAL",
+      "via": "subcategory",
+      "rows": 20,
+      "totalIdr": 1928500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Sosial",
+      "mmSubcategory": "Kondangan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Kondangan",
+      "kelompok": "SOSIAL",
+      "via": "subcategory",
+      "rows": 7,
+      "totalIdr": 1500000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Transport",
+      "mmSubcategory": "Makan/jajan",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Makan/jajan",
+      "kelompok": "TRANSPORT",
+      "via": "subcategory",
+      "rows": 662,
+      "totalIdr": 16158500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Transport",
+      "mmSubcategory": "Kendaraan umum",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Kendaraan Umum",
+      "kelompok": "TRANSPORT",
+      "via": "subcategory",
+      "rows": 502,
+      "totalIdr": 12053500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Transport",
+      "mmSubcategory": "Bensin",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Bensin",
+      "kelompok": "TRANSPORT",
+      "via": "subcategory",
+      "rows": 378,
+      "totalIdr": 9997000
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Transport",
+      "mmSubcategory": "Parkir",
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Parkir",
+      "kelompok": "TRANSPORT",
+      "via": "subcategory",
+      "rows": 221,
+      "totalIdr": 2907500
+    },
+    {
+      "type": "Expense",
+      "mmCategory": "Transport",
+      "mmSubcategory": null,
+      "transferTo": null,
+      "matchedNote": null,
+      "kategori": "Transport",
+      "kelompok": "TRAVEL",
+      "via": "category",
+      "rows": 1,
+      "totalIdr": 50000
+    }
+  ],
+  "mmIncomeCategories": [
+    {
+      "mmCategory": "💰 Salary",
+      "mmSubcategory": "Gaji",
+      "rows": 47
+    },
+    {
+      "mmCategory": "Adjustment",
+      "mmSubcategory": null,
+      "rows": 10
+    },
+    {
+      "mmCategory": "💰 Salary",
+      "mmSubcategory": "Lemburan",
+      "rows": 8
+    },
+    {
+      "mmCategory": "🏅 Bonus",
+      "mmSubcategory": null,
+      "rows": 6
+    },
+    {
+      "mmCategory": "Pinjaman",
+      "mmSubcategory": null,
+      "rows": 4
+    },
+    {
+      "mmCategory": "Investasi",
+      "mmSubcategory": "Saham",
+      "rows": 4
+    },
+    {
+      "mmCategory": "🤑 Allowance",
+      "mmSubcategory": null,
+      "rows": 1
+    },
+    {
+      "mmCategory": "Hadiah",
+      "mmSubcategory": null,
+      "rows": 1
+    },
+    {
+      "mmCategory": "Arisan",
+      "mmSubcategory": null,
+      "rows": 1
+    }
+  ],
+  "accountsSeenInData": [
+    {
+      "name": "Jody",
+      "rows": 2318
+    },
+    {
+      "name": "Rika",
+      "rows": 2280
+    },
+    {
+      "name": "Shopee paylater",
+      "rows": 1763
+    },
+    {
+      "name": "Dompet",
+      "rows": 341
+    },
+    {
+      "name": "Jago",
+      "rows": 139
+    },
+    {
+      "name": "BCA",
+      "rows": 107
+    },
+    {
+      "name": "Tabungan",
+      "rows": 25
+    },
+    {
+      "name": "Saham",
+      "rows": 23
+    },
+    {
+      "name": "Paylater (will be deleted)",
+      "rows": 17
+    },
+    {
+      "name": "Jenius flexi cash",
+      "rows": 6
+    },
+    {
+      "name": "Syifa",
+      "rows": 2
+    },
+    {
+      "name": "Mertua",
+      "rows": 2
+    },
+    {
+      "name": "Mba Lany",
+      "rows": 1
+    }
+  ]
+}

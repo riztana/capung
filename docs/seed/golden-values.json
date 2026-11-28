@@ -1,0 +1,1123 @@
+{
+  "_info": "Nilai hasil rumus Excel (cached) dari Tracker_Pengeluaran.xlsx, tahun tampilan 2026, siklus mulai tgl 25. Dipakai sebagai acceptance/golden test report engine dengan dataset import sheet Data (7.024 baris).",
+  "dataset": {
+    "rows": 7024,
+    "byType": {
+      "Expense": 6535,
+      "Transfer-Out": 407,
+      "Income": 82
+    },
+    "countedAsExpense": 6573,
+    "internalTransfersIgnored": 369,
+    "unmapped": {
+      "rows": 2,
+      "amountIdr": 34000
+    }
+  },
+  "trenBulanan2026": {
+    "rows": [
+      {
+        "month": "2026-01",
+        "label": "Januari",
+        "start": "2025-12-25",
+        "end": "2026-01-24",
+        "totalIdr": 55641000,
+        "txCount": 359,
+        "vsPrevPct": null
+      },
+      {
+        "month": "2026-02",
+        "label": "Februari",
+        "start": "2026-01-25",
+        "end": "2026-02-24",
+        "totalIdr": 29951000,
+        "txCount": 306,
+        "vsPrevPct": -0.46171
+      },
+      {
+        "month": "2026-03",
+        "label": "Maret",
+        "start": "2026-02-25",
+        "end": "2026-03-24",
+        "totalIdr": 69270000,
+        "txCount": 317,
+        "vsPrevPct": 1.312778
+      },
+      {
+        "month": "2026-04",
+        "label": "April",
+        "start": "2026-03-25",
+        "end": "2026-04-24",
+        "totalIdr": 65582500,
+        "txCount": 278,
+        "vsPrevPct": -0.053234
+      },
+      {
+        "month": "2026-05",
+        "label": "Mei",
+        "start": "2026-04-25",
+        "end": "2026-05-24",
+        "totalIdr": 49697000,
+        "txCount": 324,
+        "vsPrevPct": -0.242222
+      },
+      {
+        "month": "2026-06",
+        "label": "Juni",
+        "start": "2026-05-25",
+        "end": "2026-06-24",
+        "totalIdr": 45886200,
+        "txCount": 285,
+        "vsPrevPct": -0.076681
+      },
+      {
+        "month": "2026-07",
+        "label": "Juli",
+        "start": "2026-06-25",
+        "end": "2026-07-24",
+        "totalIdr": 64947000,
+        "txCount": 308,
+        "vsPrevPct": 0.415393
+      },
+      {
+        "month": "2026-08",
+        "label": "Agustus",
+        "start": "2026-07-25",
+        "end": "2026-08-24",
+        "totalIdr": 21995000,
+        "txCount": 262,
+        "vsPrevPct": -0.661339
+      },
+      {
+        "month": "2026-09",
+        "label": "September",
+        "start": "2026-08-25",
+        "end": "2026-09-24",
+        "totalIdr": 47084500,
+        "txCount": 276,
+        "vsPrevPct": 1.140691
+      },
+      {
+        "month": "2026-10",
+        "label": "Oktober",
+        "start": "2026-09-25",
+        "end": "2026-10-24",
+        "totalIdr": 73101000,
+        "txCount": 319,
+        "vsPrevPct": 0.552549
+      },
+      {
+        "month": "2026-11",
+        "label": "November",
+        "start": "2026-10-25",
+        "end": "2026-11-24",
+        "totalIdr": 15765000,
+        "txCount": 160,
+        "vsPrevPct": -0.784339
+      },
+      {
+        "month": "2026-12",
+        "label": "Desember",
+        "start": "2026-11-25",
+        "end": "2026-12-24",
+        "totalIdr": 0,
+        "txCount": 0,
+        "vsPrevPct": null
+      }
+    ],
+    "total": 538920200,
+    "totalTx": 3194,
+    "averagePerMonth": 48992745.45,
+    "monthsWithSpending": 11,
+    "highestMonth": "Oktober"
+  },
+  "rekapPerKelompok2026": [
+    {
+      "kelompok": "HUTANG",
+      "monthly": [
+        22280000,
+        9865000,
+        25496000,
+        35302000,
+        19059000,
+        18476000,
+        35117000,
+        5175000,
+        21764000,
+        40515000,
+        1453000,
+        0
+      ],
+      "total": 234502000,
+      "average": 21318363.64
+    },
+    {
+      "kelompok": "RUMAH",
+      "monthly": [
+        5537000,
+        4232500,
+        5099000,
+        4655500,
+        6777000,
+        3268200,
+        6352500,
+        3078000,
+        4371000,
+        4866000,
+        3182000,
+        0
+      ],
+      "total": 51418700,
+      "average": 4674427.27
+    },
+    {
+      "kelompok": "BAPAK",
+      "monthly": [
+        3114000,
+        3321000,
+        5101000,
+        3586000,
+        4167000,
+        4494500,
+        3606500,
+        2947500,
+        3565000,
+        4457500,
+        2495500,
+        0
+      ],
+      "total": 40855500,
+      "average": 3714136.36
+    },
+    {
+      "kelompok": "TRANSPORT",
+      "monthly": [
+        2573000,
+        1831500,
+        1105500,
+        2131500,
+        2653000,
+        1888500,
+        2064000,
+        2088000,
+        1737500,
+        2392500,
+        996000,
+        0
+      ],
+      "total": 21461000,
+      "average": 1951000
+    },
+    {
+      "kelompok": "ANAK-ANAK",
+      "monthly": [
+        4574000,
+        1000000,
+        4623000,
+        4574000,
+        1879000,
+        2290000,
+        6065000,
+        127000,
+        4760000,
+        7088000,
+        0,
+        0
+      ],
+      "total": 36980000,
+      "average": 3361818.18
+    },
+    {
+      "kelompok": "BILLS & UTILITIES",
+      "monthly": [
+        1500000,
+        1518000,
+        1818000,
+        2289000,
+        2297500,
+        2085000,
+        2754000,
+        1468000,
+        2153000,
+        2316000,
+        1450000,
+        0
+      ],
+      "total": 21648500,
+      "average": 1968045.46
+    },
+    {
+      "kelompok": "KENDARAAN",
+      "monthly": [
+        5000,
+        0,
+        578000,
+        0,
+        153000,
+        0,
+        15000,
+        586500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 1337500,
+      "average": 121590.91
+    },
+    {
+      "kelompok": "PERAWATAN DIRI",
+      "monthly": [
+        543000,
+        613000,
+        371000,
+        159000,
+        413500,
+        345500,
+        443000,
+        1050000,
+        263000,
+        780500,
+        76000,
+        0
+      ],
+      "total": 5057500,
+      "average": 459772.73
+    },
+    {
+      "kelompok": "HIBURAN",
+      "monthly": [
+        6639000,
+        4618500,
+        3417500,
+        4680500,
+        5324500,
+        7073500,
+        2661500,
+        2308500,
+        2907000,
+        3537500,
+        1355500,
+        0
+      ],
+      "total": 44523500,
+      "average": 4047590.91
+    },
+    {
+      "kelompok": "SHOPPING",
+      "monthly": [
+        1502000,
+        413000,
+        164000,
+        815000,
+        1860000,
+        1094000,
+        500000,
+        169000,
+        495000,
+        667500,
+        565000,
+        0
+      ],
+      "total": 8244500,
+      "average": 749500
+    },
+    {
+      "kelompok": "SOSIAL",
+      "monthly": [
+        375000,
+        550000,
+        950500,
+        960000,
+        923000,
+        425000,
+        550000,
+        100000,
+        780000,
+        550000,
+        869500,
+        0
+      ],
+      "total": 7033000,
+      "average": 639363.64
+    },
+    {
+      "kelompok": "MERTUA",
+      "monthly": [
+        6077000,
+        1000000,
+        4580000,
+        5804000,
+        2343000,
+        3292000,
+        4259000,
+        1554000,
+        3526500,
+        5220000,
+        2453000,
+        0
+      ],
+      "total": 40108500,
+      "average": 3646227.27
+    },
+    {
+      "kelompok": "INVESTASI",
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "average": 0
+    },
+    {
+      "kelompok": "LEBARAN",
+      "monthly": [
+        0,
+        0,
+        14817000,
+        0,
+        1650000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 16467000,
+      "average": 1497000
+    },
+    {
+      "kelompok": "TRAVEL",
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        50000,
+        0,
+        0
+      ],
+      "total": 50000,
+      "average": 4545.45
+    },
+    {
+      "kelompok": "Loan",
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "average": 0
+    },
+    {
+      "kelompok": "Personal Loan",
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "average": 0
+    },
+    {
+      "kelompok": "Pemakaian Paylater",
+      "monthly": [
+        922000,
+        988500,
+        1149500,
+        626000,
+        197500,
+        1154000,
+        559500,
+        1343500,
+        762500,
+        660500,
+        869500,
+        0
+      ],
+      "total": 9233000,
+      "average": 839363.64
+    },
+    {
+      "kelompok": "LAINNYA",
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0,
+      "average": 0
+    }
+  ],
+  "pieKategoriNovember2026": {
+    "period": {
+      "start": "2026-10-25",
+      "end": "2026-11-24"
+    },
+    "total": 15765000,
+    "ranking": [
+      {
+        "rank": 1,
+        "kategori": "Medicine",
+        "kelompok": "MERTUA",
+        "amountIdr": 1953000,
+        "pct": 0.123882
+      },
+      {
+        "rank": 2,
+        "kategori": "Jajan makanan",
+        "kelompok": "HIBURAN",
+        "amountIdr": 1355500,
+        "pct": 0.085982
+      },
+      {
+        "rank": 3,
+        "kategori": "Listrik",
+        "kelompok": "BILLS & UTILITIES",
+        "amountIdr": 1201000,
+        "pct": 0.076181
+      },
+      {
+        "rank": 4,
+        "kategori": "Groceries",
+        "kelompok": "RUMAH",
+        "amountIdr": 1099000,
+        "pct": 0.069711
+      },
+      {
+        "rank": 5,
+        "kategori": "Fintech Rika",
+        "kelompok": "HUTANG",
+        "amountIdr": 1000000,
+        "pct": 0.063432
+      },
+      {
+        "rank": 6,
+        "kategori": "ART",
+        "kelompok": "RUMAH",
+        "amountIdr": 1000000,
+        "pct": 0.063432
+      },
+      {
+        "rank": 7,
+        "kategori": "Bunga",
+        "kelompok": "Pemakaian Paylater",
+        "amountIdr": 869500,
+        "pct": 0.055154
+      },
+      {
+        "rank": 8,
+        "kategori": "Dapur",
+        "kelompok": "RUMAH",
+        "amountIdr": 698000,
+        "pct": 0.044275
+      },
+      {
+        "rank": 9,
+        "kategori": "Kebutuhan rumah bapak",
+        "kelompok": "BAPAK",
+        "amountIdr": 620000,
+        "pct": 0.039328
+      },
+      {
+        "rank": 10,
+        "kategori": "Listrik bapak",
+        "kelompok": "BAPAK",
+        "amountIdr": 594000,
+        "pct": 0.037678
+      },
+      {
+        "rank": 11,
+        "kategori": "Makan/jajan",
+        "kelompok": "TRANSPORT",
+        "amountIdr": 506000,
+        "pct": 0.032096
+      },
+      {
+        "rank": 12,
+        "kategori": "Bulanan",
+        "kelompok": "MERTUA",
+        "amountIdr": 500000,
+        "pct": 0.031716
+      },
+      {
+        "rank": 13,
+        "kategori": "Fintech Jody",
+        "kelompok": "HUTANG",
+        "amountIdr": 453000,
+        "pct": 0.028735
+      },
+      {
+        "rank": 14,
+        "kategori": "Grocery bapak",
+        "kelompok": "BAPAK",
+        "amountIdr": 445500,
+        "pct": 0.028259
+      },
+      {
+        "rank": 15,
+        "kategori": "Arisan & koperasi",
+        "kelompok": "SOSIAL",
+        "amountIdr": 400000,
+        "pct": 0.025373
+      },
+      {
+        "rank": 16,
+        "kategori": "Kendaraan Umum",
+        "kelompok": "TRANSPORT",
+        "amountIdr": 330000,
+        "pct": 0.020932
+      },
+      {
+        "rank": 17,
+        "kategori": "Uang duka & sakit",
+        "kelompok": "SOSIAL",
+        "amountIdr": 317500,
+        "pct": 0.02014
+      },
+      {
+        "rank": 18,
+        "kategori": "Beras",
+        "kelompok": "RUMAH",
+        "amountIdr": 300000,
+        "pct": 0.019029
+      },
+      {
+        "rank": 19,
+        "kategori": "BPJS",
+        "kelompok": "BAPAK",
+        "amountIdr": 300000,
+        "pct": 0.019029
+      },
+      {
+        "rank": 20,
+        "kategori": "Fashion",
+        "kelompok": "SHOPPING",
+        "amountIdr": 283000,
+        "pct": 0.017951
+      },
+      {
+        "rank": 21,
+        "kategori": "Internet",
+        "kelompok": "BILLS & UTILITIES",
+        "amountIdr": 227000,
+        "pct": 0.014399
+      },
+      {
+        "rank": 22,
+        "kategori": "Internet bapak",
+        "kelompok": "BAPAK",
+        "amountIdr": 203000,
+        "pct": 0.012877
+      },
+      {
+        "rank": 23,
+        "kategori": "Makeup",
+        "kelompok": "SHOPPING",
+        "amountIdr": 198000,
+        "pct": 0.012559
+      },
+      {
+        "rank": 24,
+        "kategori": "Bensin",
+        "kelompok": "TRANSPORT",
+        "amountIdr": 160000,
+        "pct": 0.010149
+      },
+      {
+        "rank": 25,
+        "kategori": "Obat bapak",
+        "kelompok": "BAPAK",
+        "amountIdr": 155000,
+        "pct": 0.009832
+      },
+      {
+        "rank": 26,
+        "kategori": "Kado",
+        "kelompok": "SOSIAL",
+        "amountIdr": 152000,
+        "pct": 0.009642
+      },
+      {
+        "rank": 27,
+        "kategori": "Syifa",
+        "kelompok": "BAPAK",
+        "amountIdr": 100000,
+        "pct": 0.006343
+      },
+      {
+        "rank": 28,
+        "kategori": "Beras bapak",
+        "kelompok": "BAPAK",
+        "amountIdr": 78000,
+        "pct": 0.004948
+      },
+      {
+        "rank": 29,
+        "kategori": "Alat kesehatan",
+        "kelompok": "PERAWATAN DIRI",
+        "amountIdr": 76000,
+        "pct": 0.004821
+      },
+      {
+        "rank": 30,
+        "kategori": "Utensil",
+        "kelompok": "SHOPPING",
+        "amountIdr": 61000,
+        "pct": 0.003869
+      },
+      {
+        "rank": 31,
+        "kategori": "Aqua",
+        "kelompok": "RUMAH",
+        "amountIdr": 45000,
+        "pct": 0.002854
+      },
+      {
+        "rank": 32,
+        "kategori": "Laundry",
+        "kelompok": "RUMAH",
+        "amountIdr": 40000,
+        "pct": 0.002537
+      },
+      {
+        "rank": 33,
+        "kategori": "Makanan/Minuman",
+        "kelompok": "SHOPPING",
+        "amountIdr": 23000,
+        "pct": 0.001459
+      },
+      {
+        "rank": 34,
+        "kategori": "Streaming",
+        "kelompok": "BILLS & UTILITIES",
+        "amountIdr": 22000,
+        "pct": 0.001395
+      }
+    ],
+    "pieTop8KategoriPlusLainnya": [
+      {
+        "label": "Medicine",
+        "amountIdr": 1953000
+      },
+      {
+        "label": "Jajan makanan",
+        "amountIdr": 1355500
+      },
+      {
+        "label": "Listrik",
+        "amountIdr": 1201000
+      },
+      {
+        "label": "Groceries",
+        "amountIdr": 1099000
+      },
+      {
+        "label": "Fintech Rika",
+        "amountIdr": 1000000
+      },
+      {
+        "label": "ART",
+        "amountIdr": 1000000
+      },
+      {
+        "label": "Bunga",
+        "amountIdr": 869500
+      },
+      {
+        "label": "Dapur",
+        "amountIdr": 698000
+      },
+      {
+        "label": "Kategori lainnya",
+        "amountIdr": 6589000
+      }
+    ],
+    "pieTop8KelompokPlusLainnya": [
+      {
+        "label": "RUMAH",
+        "amountIdr": 3182000
+      },
+      {
+        "label": "BAPAK",
+        "amountIdr": 2495500
+      },
+      {
+        "label": "MERTUA",
+        "amountIdr": 2453000
+      },
+      {
+        "label": "HUTANG",
+        "amountIdr": 1453000
+      },
+      {
+        "label": "BILLS & UTILITIES",
+        "amountIdr": 1450000
+      },
+      {
+        "label": "HIBURAN",
+        "amountIdr": 1355500
+      },
+      {
+        "label": "TRANSPORT",
+        "amountIdr": 996000
+      },
+      {
+        "label": "SOSIAL",
+        "amountIdr": 869500
+      },
+      {
+        "label": "Kelompok lainnya",
+        "amountIdr": 1510500
+      }
+    ]
+  },
+  "laporanBulananJanuari2026": {
+    "period": {
+      "start": "2025-12-25",
+      "end": "2026-01-24"
+    },
+    "total": 55641000,
+    "txCount": 359,
+    "firstRow": {
+      "no": 1,
+      "account": "Shopee paylater",
+      "mmCategory": "Bunga",
+      "note": "Bakso enggal",
+      "amountIdr": 61000,
+      "kategori": "Bunga",
+      "kelompok": "Pemakaian Paylater"
+    },
+    "perKelompok": [
+      {
+        "kelompok": "HUTANG",
+        "amountIdr": 22280000,
+        "pct": 0.400424
+      },
+      {
+        "kelompok": "RUMAH",
+        "amountIdr": 5537000,
+        "pct": 0.099513
+      },
+      {
+        "kelompok": "BAPAK",
+        "amountIdr": 3114000,
+        "pct": 0.055966
+      },
+      {
+        "kelompok": "TRANSPORT",
+        "amountIdr": 2573000,
+        "pct": 0.046243
+      },
+      {
+        "kelompok": "ANAK-ANAK",
+        "amountIdr": 4574000,
+        "pct": 0.082206
+      },
+      {
+        "kelompok": "BILLS & UTILITIES",
+        "amountIdr": 1500000,
+        "pct": 0.026959
+      },
+      {
+        "kelompok": "KENDARAAN",
+        "amountIdr": 5000,
+        "pct": 0.00009
+      },
+      {
+        "kelompok": "PERAWATAN DIRI",
+        "amountIdr": 543000,
+        "pct": 0.009759
+      },
+      {
+        "kelompok": "HIBURAN",
+        "amountIdr": 6639000,
+        "pct": 0.119318
+      },
+      {
+        "kelompok": "SHOPPING",
+        "amountIdr": 1502000,
+        "pct": 0.026994
+      },
+      {
+        "kelompok": "SOSIAL",
+        "amountIdr": 375000,
+        "pct": 0.00674
+      },
+      {
+        "kelompok": "MERTUA",
+        "amountIdr": 6077000,
+        "pct": 0.109218
+      },
+      {
+        "kelompok": "INVESTASI",
+        "amountIdr": 0,
+        "pct": 0
+      },
+      {
+        "kelompok": "LEBARAN",
+        "amountIdr": 0,
+        "pct": 0
+      },
+      {
+        "kelompok": "TRAVEL",
+        "amountIdr": 0,
+        "pct": 0
+      },
+      {
+        "kelompok": "Loan",
+        "amountIdr": 0,
+        "pct": 0
+      },
+      {
+        "kelompok": "Personal Loan",
+        "amountIdr": 0,
+        "pct": 0
+      },
+      {
+        "kelompok": "Pemakaian Paylater",
+        "amountIdr": 922000,
+        "pct": 0.016571
+      },
+      {
+        "kelompok": "LAINNYA",
+        "amountIdr": 0,
+        "pct": 0
+      }
+    ]
+  },
+  "trenPergerakanHiburan_JajanMakanan2026": [
+    {
+      "month": "Januari",
+      "kelompokTotal": 6639000,
+      "kategoriTotal": 3671500,
+      "porsi": 0.55302
+    },
+    {
+      "month": "Februari",
+      "kelompokTotal": 4618500,
+      "kategoriTotal": 3713500,
+      "porsi": 0.804049
+    },
+    {
+      "month": "Maret",
+      "kelompokTotal": 3417500,
+      "kategoriTotal": 3163500,
+      "porsi": 0.925677
+    },
+    {
+      "month": "April",
+      "kelompokTotal": 4680500,
+      "kategoriTotal": 3413500,
+      "porsi": 0.729302
+    },
+    {
+      "month": "Mei",
+      "kelompokTotal": 5324500,
+      "kategoriTotal": 4974500,
+      "porsi": 0.934266
+    },
+    {
+      "month": "Juni",
+      "kelompokTotal": 7073500,
+      "kategoriTotal": 3414000,
+      "porsi": 0.482646
+    },
+    {
+      "month": "Juli",
+      "kelompokTotal": 2661500,
+      "kategoriTotal": 2661500,
+      "porsi": 1
+    },
+    {
+      "month": "Agustus",
+      "kelompokTotal": 2308500,
+      "kategoriTotal": 2254500,
+      "porsi": 0.976608
+    },
+    {
+      "month": "September",
+      "kelompokTotal": 2907000,
+      "kategoriTotal": 2504000,
+      "porsi": 0.861369
+    },
+    {
+      "month": "Oktober",
+      "kelompokTotal": 3537500,
+      "kategoriTotal": 3316500,
+      "porsi": 0.937527
+    },
+    {
+      "month": "November",
+      "kelompokTotal": 1355500,
+      "kategoriTotal": 1355500,
+      "porsi": 1
+    }
+  ],
+  "paylaterShopee2026_referenceImplementation": {
+    "_note": "Sheet \"Shopee Paylater\" di Excel berisi #VALUE! (rusak). Angka ini dihitung oleh reference script: pemakaian = Expense akun Shopee paylater non-Bunga; bunga = Expense kategori Bunga di akun itu; pembayaran = Transfer-Out dengan Category = Shopee paylater; n = jumlah baris Expense di akun itu (termasuk Bunga). Periode = bulan siklus (tgl 25).",
+    "months": {
+      "2026-01": {
+        "usage": 9974500,
+        "interest": 905000,
+        "billPayments": 336000,
+        "txCount": 158
+      },
+      "2026-02": {
+        "usage": 11193000,
+        "interest": 988500,
+        "billPayments": 8165000,
+        "txCount": 180
+      },
+      "2026-03": {
+        "usage": 9250500,
+        "interest": 1149500,
+        "billPayments": 8985000,
+        "txCount": 115
+      },
+      "2026-04": {
+        "usage": 8575000,
+        "interest": 626000,
+        "billPayments": 9465000,
+        "txCount": 100
+      },
+      "2026-05": {
+        "usage": 2628000,
+        "interest": 197500,
+        "billPayments": 9100000,
+        "txCount": 31
+      },
+      "2026-06": {
+        "usage": 9088700,
+        "interest": 1154000,
+        "billPayments": 6354000,
+        "txCount": 65
+      },
+      "2026-07": {
+        "usage": 7787500,
+        "interest": 559500,
+        "billPayments": 16192000,
+        "txCount": 82
+      },
+      "2026-08": {
+        "usage": 8578000,
+        "interest": 1343500,
+        "billPayments": 0,
+        "txCount": 90
+      },
+      "2026-09": {
+        "usage": 7418500,
+        "interest": 762500,
+        "billPayments": 9226000,
+        "txCount": 77
+      },
+      "2026-10": {
+        "usage": 7467500,
+        "interest": 660500,
+        "billPayments": 9206000,
+        "txCount": 103
+      },
+      "2026-11": {
+        "usage": 7943000,
+        "interest": 869500,
+        "billPayments": 0,
+        "txCount": 76
+      }
+    }
+  },
+  "expenseTotalsPerCycle2025_referenceImplementation": {
+    "2025-01": [
+      44147991,
+      226
+    ],
+    "2025-02": [
+      27833301,
+      308
+    ],
+    "2025-03": [
+      49388673,
+      244
+    ],
+    "2025-04": [
+      46052141,
+      242
+    ],
+    "2025-05": [
+      68507000,
+      327
+    ],
+    "2025-06": [
+      24399557,
+      234
+    ],
+    "2025-07": [
+      36836000,
+      240
+    ],
+    "2025-08": [
+      42865500,
+      245
+    ],
+    "2025-09": [
+      50564500,
+      292
+    ],
+    "2025-10": [
+      70447500,
+      380
+    ],
+    "2025-11": [
+      28381500,
+      309
+    ],
+    "2025-12": [
+      63877500,
+      332
+    ]
+  }
+}
