@@ -11,6 +11,12 @@ const decode = (s: string) =>
 
 const textOf = (xml: string) => { let t = ''; for (const m of xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)) t += m[1]; return decode(t); };
 
+/** Nama-nama sheet dalam urutan workbook. */
+export function sheetNames(data: Uint8Array): string[] {
+  const meta = unzipSync(data, { filter: (f) => f.name === 'xl/workbook.xml' });
+  return [...strFromU8(meta['xl/workbook.xml']).matchAll(/<sheet\b[^>]*>/g)].map((m) => decode(/name="([^"]*)"/.exec(m[0])?.[1] ?? ''));
+}
+
 /** Baca sheet-sheet tertentu (berdasar nama) dari file xlsx. */
 export function readSheets(data: Uint8Array, wanted: string[]): Record<string, SheetRows> {
   const want = new Set(wanted.map((w) => w.toLowerCase()));
@@ -82,25 +88,30 @@ export function parseCsv(text: string): string[][] {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const colName = (i: number) => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
 
-export interface WriteSheet { name: string; header: string[]; rows: Cell[][]; dateCols?: number[]; widths?: number[] }
+export interface WriteSheet {
+  name: string; header: string[]; rows: Cell[][]; dateCols?: number[]; widths?: number[];
+  /** Tulis '' sebagai sel teks kosong (seperti export Money Manager), bukan melewatinya. */
+  keepEmptyStrings?: boolean;
+}
 
-/** Tulis workbook xlsx (sel kosong benar-benar kosong; angka sebagai angka; kolom tanggal pakai format dd/mm/yyyy hh:mm:ss). */
+/** Tulis workbook xlsx. Gaya mengikuti export Money Manager: header berlatar abu + border + rata tengah, tanggal dd/MM/yyyy HH:mm:ss. */
 export function writeXlsx(sheets: WriteSheet[]): Uint8Array {
   const files: Record<string, Uint8Array> = {};
   files['[Content_Types].xml'] = strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`);
   files['_rels/.rels'] = strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
   files['xl/workbook.xml'] = strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${esc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`);
   files['xl/_rels/workbook.xml.rels'] = strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
-  files['xl/styles.xml'] = strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy hh:mm:ss"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf numFmtId="164" applyNumberFormat="1"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`);
+  files['xl/styles.xml'] = strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/MM/yyyy HH:mm:ss"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf numFmtId="164" applyNumberFormat="1"/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs></styleSheet>`);
   sheets.forEach((sh, si) => {
     const parts: string[] = [];
     const rowXml = (cells: Cell[], r: number, header = false) => {
       const cs: string[] = [];
       cells.forEach((v, ci) => {
-        if (v === null || v === undefined || v === '') return;
+        if (v === null || v === undefined || (v === '' && !(sh.keepEmptyStrings && !header))) return;
         const ref = `${colName(ci)}${r}`;
         if (typeof v === 'number') cs.push(`<c r="${ref}"${!header && sh.dateCols?.includes(ci) ? ' s="1"' : ''}><v>${v}</v></c>`);
         else if (typeof v === 'boolean') cs.push(`<c r="${ref}" t="b"><v>${v ? 1 : 0}</v></c>`);
+        else if (v === '') cs.push(`<c r="${ref}" t="inlineStr"><is><t></t></is></c>`);
         else cs.push(`<c r="${ref}" t="inlineStr"${header ? ' s="2"' : ''}><is><t xml:space="preserve">${esc(v)}</t></is></c>`);
       });
       return `<row r="${r}">${cs.join('')}</row>`;

@@ -471,7 +471,7 @@ Pseudo-code acuan ada di DATABASE.md §6. Import data lama membangun `categories
 
 ### 9.1 Struktur file export
 
-- Format: `.xlsx` (sheet tunggal bernama **`Data`**) dan `.csv` (UTF-8 dengan BOM, pemisah koma).
+- Format: `.xlsx` sama persis dengan export aplikasi Money Manager — sheet tunggal **`Money Manager`**, nama file `dd-MM-yy_dd-MM-yy.xlsx` (rentang tanggal). Amount (kolom I) berupa teks gaya Java (`37000.0`, `1.2E7`); sel teks kosong ditulis `""`. (Diubah 15 Des 2026, lihat DECISIONS.md.)
 - Baris 1 = header **persis** berikut (11 kolom; nama "Account" muncul dua kali):
 
 | Kol | Header | Isi | Tipe sel |

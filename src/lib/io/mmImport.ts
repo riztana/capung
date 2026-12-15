@@ -1,7 +1,7 @@
 // Import format sheet "Data" (Money Manager / Tracker Excel) → rencana import (PRD §9.4).
 import type { Account, AccountType, Category, ReportGroup, ReportRule, Txn } from '../types';
 import { excelSerialToLocal, localToUtcIso, type LocalParts, ymd, pad } from '../period';
-import { readSheets, parseCsv, type SheetRows, type Cell } from './xlsx';
+import { readSheets, sheetNames, parseCsv, type SheetRows, type Cell } from './xlsx';
 
 export interface RawRow {
   line: number;
@@ -111,13 +111,14 @@ export function parseFile(name: string, data: Uint8Array): ParsedFile {
     const { rows, errors } = rowsFromTable(parseCsv(text) as Cell[][]);
     return { rows, errors, source: 'csv' };
   }
-  const sheets = readSheets(data, ['Data', 'Kategori', 'Pengaturan']);
-  let dataSheet = sheets['Data'];
-  if (!dataSheet) {
-    const all = readSheets(data, ['Sheet1', 'Sheet', 'Transactions']);
-    dataSheet = Object.values(all)[0];
-  }
-  if (!dataSheet) return { rows: [], errors: ['Sheet "Data" tidak ditemukan.'], source: 'money_manager_xlsx' };
+  // Format utama: export Money Manager (sheet "Money Manager"). Tetap kenal sheet "Data" (Tracker Excel) dan sheet pertama.
+  const names = sheetNames(data);
+  const lower = names.map((n) => n.toLowerCase());
+  const dataName = names[lower.indexOf('money manager')] ?? names[lower.indexOf('data')] ?? names[0];
+  if (!dataName) return { rows: [], errors: ['File tidak berisi sheet.'], source: 'money_manager_xlsx' };
+  const sheets = readSheets(data, [dataName, 'Kategori', 'Pengaturan']);
+  const dataSheet = sheets[dataName];
+  if (!dataSheet) return { rows: [], errors: [`Sheet "${dataName}" kosong atau tidak terbaca.`], source: 'money_manager_xlsx' };
   const { rows, errors } = rowsFromTable(sheetToTable(dataSheet));
   const isTracker = !!sheets['Kategori'];
   return { rows, errors, taxonomy: sheets['Kategori'] ? parseTaxonomy(sheets['Kategori']) : undefined, settings: sheets['Pengaturan'] ? parseSettings(sheets['Pengaturan']) : undefined, source: isTracker ? 'tracker_xlsx' : 'money_manager_xlsx' };
